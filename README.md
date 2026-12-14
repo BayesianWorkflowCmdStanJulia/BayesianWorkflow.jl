@@ -108,7 +108,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 7. Prediction, generalization, and causal inference | 12, 0.08 | – | 284 | – | 56.1 |
 | 8. Visualizing and checking fitted models | – | – | – | – | – |
 | 9. Comparing and improving models | – | – | – | – | – |
-| 10. Statistical inference and scientific inference | – | – | – | – | – |
+| 10. Statistical inference and scientific inference | 2, 0.10 | – | 0.1 | – | 0.1 |
 | 11. Fitting statistical models | – | – | – | – | – |
 | 12. Diagnosing and fixing problems with fitting | – | – | – | – | – |
 | 13. Approximate algorithms and approximate models | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 80 | 0 | 380 | 0 | 202 |
+| **Total** | 82 | 0 | 380 | 0 | 202 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
