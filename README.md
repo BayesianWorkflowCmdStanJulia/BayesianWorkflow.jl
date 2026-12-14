@@ -105,7 +105,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 4. Introduction to workflow | 14, 0.56 | – | 72.7 | – | 115 |
 | 5. Building and checking models | 27, 0.07 | – | 4.4 | – | 7.2 |
 | 6. Using simulation | 15, 0.09 | – | 17.7 | – | 20.2 |
-| 7. Prediction, generalization, and causal inference | – | – | – | – | – |
+| 7. Prediction, generalization, and causal inference | 12, 0.08 | – | 284 | – | 56.1 |
 | 8. Visualizing and checking fitted models | – | – | – | – | – |
 | 9. Comparing and improving models | – | – | – | – | – |
 | 10. Statistical inference and scientific inference | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 68 | 0 | 96 | 0 | 146 |
+| **Total** | 80 | 0 | 380 | 0 | 202 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
