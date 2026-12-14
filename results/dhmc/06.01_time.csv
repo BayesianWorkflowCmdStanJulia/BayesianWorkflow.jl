@@ -1,0 +1,4 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+linear,0.134558625,0.465755625,0.189,0.499148666
+linear_with_pred,0.134558625,0.104047125,0.189,0.032949833
+schools_pred,0.170756458,0.160785,0.275,0.011369834

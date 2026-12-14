@@ -1,0 +1,5 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+regression linear/balanced,1.394978917,1.815213291,4.022,4.970232875
+regression linear/unbalanced,1.874523333,0.958190875,2.8280000000000003,2.433138
+regression nonlinear/balanced,1.952594084,0.967064334,2.992,2.356198333
+regression nonlinear/unbalanced,2.329766083,0.821367625,2.7039999999999997,2.318456667

@@ -104,7 +104,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 3. Computational tools | 4, 0.04 | – | 0.1 | – | 0.2 |
 | 4. Introduction to workflow | – | – | – | – | – |
 | 5. Building and checking models | 27, 0.07 | – | 4.4 | – | 7.2 |
-| 6. Using simulation | – | – | – | – | – |
+| 6. Using simulation | 15, 0.09 | – | 17.7 | – | 20.2 |
 | 7. Prediction, generalization, and causal inference | – | – | – | – | – |
 | 8. Visualizing and checking fitted models | – | – | – | – | – |
 | 9. Comparing and improving models | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 39 | 0 | 6 | 0 | 11 |
+| **Total** | 54 | 0 | 23 | 0 | 31 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
