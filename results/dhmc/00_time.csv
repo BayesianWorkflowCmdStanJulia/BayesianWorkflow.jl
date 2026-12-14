@@ -1,0 +1,2 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+linreg,0.098325249,0.635137458,0.416,0.475173125
