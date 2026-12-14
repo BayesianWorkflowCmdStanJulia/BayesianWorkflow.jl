@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+days_binomial,60.069303708,1.997370333,5.789,0.658157292
+days_beta_binomial,59.793252708,2.667087792,9.782000000000002,0.015108292
