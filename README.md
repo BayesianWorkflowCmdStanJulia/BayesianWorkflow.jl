@@ -100,7 +100,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 |:--|:-:|:-:|--:|--:|--:|
 | A first pass through the workflow | 1, 0.02 | – | 0.1 | – | 0.4 |
 | 1. Bayesian theory and Bayesian practice | 2, 0.10 | – | 0.1 | – | 0.1 |
-| 2. Statistical modeling and workflow | – | – | – | – | – |
+| 2. Statistical modeling and workflow | 5, 0.07 | – | 1.0 | – | 3.1 |
 | 3. Computational tools | – | – | – | – | – |
 | 4. Introduction to workflow | – | – | – | – | – |
 | 5. Building and checking models | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 3 | 0 | 0 | 0 | 1 |
+| **Total** | 8 | 0 | 1 | 0 | 4 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
