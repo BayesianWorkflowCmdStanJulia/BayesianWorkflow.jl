@@ -46,45 +46,92 @@ All three run on Julia 1.11 or later. The notebooks activate their project's env
 
 ## Results per chapter
 
-The CmdStan notebooks were compared with the book's numbers and figures, chapter by chapter. The table lists each chapter's notebooks and the main differences from the book; the project's `docs/Todo.md` gives every item, with the book's values. As the DynamicHMC and Turing notebooks are translated, their columns will show, as in the StatisticalRethinking README, the number of models compared with Stan and the largest |z| = |mean − mean_Stan| / sd_Stan over their parameters.
+The CmdStan notebooks were compared with the book's numbers and figures, chapter by chapter. The table lists each chapter's notebooks and the main differences from the book; the project's `docs/Todo.md` gives every item, with the book's values.
 
-| Chapter | CmdStan notebooks | Differences from the book | DHMC vs Stan | Turing vs Stan |
-|:--|:-:|:--|:-:|:-:|
-| A first pass through the workflow | 1 | – (not in the book) | 1, 0.03 | 1, 0.02 |
-| 1. Bayesian theory and Bayesian practice | 1 | the text's prior mean 48.8 used (the script has 45.8) | – | – |
-| 2. Statistical modeling and workflow | 1 | no code or data in the book; simulated illustrations | – | – |
-| 3. Computational tools | 1 | – | – | – |
-| 4. Introduction to workflow | 1 | simulated exam; flat-prior fits of two items fail | – | – |
-| 5. Building and checking models | 5 | Kilpisjärvi data to 2013; 8 schools interval for mu | – | – |
-| 6. Using simulation | 5 | one simulated estimate (9.7 against 7.3) | – | – |
-| 7. Prediction, generalization, and causal inference | 4 | school vouchers MRP (no data), simulated example | – | – |
-| 8. Visualizing and checking fitted models | 6 | figures 8.1, 8.2, 8.12 (no data); POT test, `priorsense` | – | – |
-| 9. Comparing and improving models | 5 | figure 9.2 (no data); exact refits for moment matching; spline | – | – |
-| 10. Statistical inference and scientific inference | 3 | – (simulations added) | – | – |
-| 11. Fitting statistical models | 5 | R* and nested R-hat not implemented | – | – |
-| 12. Diagnosing and fixing problems with fitting | 5 | most section 12.3 data simulated | – | – |
-| 13. Approximate algorithms and approximate models | 7 | no code in the book; illustrations | – | – |
-| 14. Simulation-based calibration checking | 6 | R SBC example results simulated; 100 to 500 simulations | – | – |
-| 15. Statistical modeling as software development | 6 | no code in the book; illustrations | – | – |
-| 16. Coding a series of models: movie ratings | 3 | simulated ratings; group scales differ | – | – |
-| 17. Prior specification for regression models: sleep study | 4 | book's narrow-prior results match only unfiltered data | – | – |
-| 18. Predictive model checking and comparison: clinical trial | 4 | exact refits for moment matching; Bayes factor not done | – | – |
-| 19. Building up to a hierarchical model: coronavirus testing | 4 | one interval with weak hyperpriors | – | – |
-| 20. Using a fitted model for decision analysis | 1 | – | – | – |
-| 21. Posterior predictive checking: dogs | 3 | – (a covariance fix in `dogs_5.stan`) | – | – |
-| 22. Incremental development and testing: cat adoptions | 2 | – | – | – |
-| 23. Debugging a model: World Cup football | 3 | – | – | – |
-| 24. LOO model checking and comparison: roaches | 3 | exact refits for moment matching | – | – |
-| 25. Model building and expansion: golf putting | 2 | – | – | – |
-| 26. Markov models for animal movement | 4 | wider interval for delta; chains started at the HMM means | – | – |
-| 27. Time-series decomposition for birthdays | 4 | regularized horseshoe short run not usable | – | – |
-| 28. Variable selection: student grades | 3 | data file for math; projection by own code | – | – |
-| 29. No vehicles in the park | 3 | MixedModels.jl for lme4; one fit differs | – | – |
-| 30. Planetary motion | 2 | – (within run-to-run variation) | – | – |
-| 31. SBC in model development | 3 | simulators in Julia; fewer draws for the ranks | – | – |
-| **Total** | **110** | | 1 | 1 |
+| Chapter | CmdStan notebooks | Differences from the book |
+|:--|:-:|:--|
+| A first pass through the workflow | 1 | – (not in the book) |
+| 1. Bayesian theory and Bayesian practice | 1 | the text's prior mean 48.8 used (the script has 45.8) |
+| 2. Statistical modeling and workflow | 1 | no code or data in the book; simulated illustrations |
+| 3. Computational tools | 1 | – |
+| 4. Introduction to workflow | 1 | simulated exam; flat-prior fits of two items fail |
+| 5. Building and checking models | 5 | Kilpisjärvi data to 2013; 8 schools interval for mu |
+| 6. Using simulation | 5 | one simulated estimate (9.7 against 7.3) |
+| 7. Prediction, generalization, and causal inference | 4 | school vouchers MRP (no data), simulated example |
+| 8. Visualizing and checking fitted models | 6 | figures 8.1, 8.2, 8.12 (no data); POT test, `priorsense` |
+| 9. Comparing and improving models | 5 | figure 9.2 (no data); exact refits for moment matching; spline |
+| 10. Statistical inference and scientific inference | 3 | – (simulations added) |
+| 11. Fitting statistical models | 5 | R* and nested R-hat not implemented |
+| 12. Diagnosing and fixing problems with fitting | 5 | most section 12.3 data simulated |
+| 13. Approximate algorithms and approximate models | 7 | no code in the book; illustrations |
+| 14. Simulation-based calibration checking | 6 | R SBC example results simulated; 100 to 500 simulations |
+| 15. Statistical modeling as software development | 6 | no code in the book; illustrations |
+| 16. Coding a series of models: movie ratings | 3 | simulated ratings; group scales differ |
+| 17. Prior specification for regression models: sleep study | 4 | book's narrow-prior results match only unfiltered data |
+| 18. Predictive model checking and comparison: clinical trial | 4 | exact refits for moment matching; Bayes factor not done |
+| 19. Building up to a hierarchical model: coronavirus testing | 4 | one interval with weak hyperpriors |
+| 20. Using a fitted model for decision analysis | 1 | – |
+| 21. Posterior predictive checking: dogs | 3 | – (a covariance fix in `dogs_5.stan`) |
+| 22. Incremental development and testing: cat adoptions | 2 | – |
+| 23. Debugging a model: World Cup football | 3 | – |
+| 24. LOO model checking and comparison: roaches | 3 | exact refits for moment matching |
+| 25. Model building and expansion: golf putting | 2 | – |
+| 26. Markov models for animal movement | 4 | wider interval for delta; chains started at the HMM means |
+| 27. Time-series decomposition for birthdays | 4 | regularized horseshoe short run not usable |
+| 28. Variable selection: student grades | 3 | data file for math; projection by own code |
+| 29. No vehicles in the park | 3 | MixedModels.jl for lme4; one fit differs |
+| 30. Planetary motion | 2 | – (within run-to-run variation) |
+| 31. SBC in model development | 3 | simulators in Julia; fewer draws for the ranks |
+| **Total** | **110** | |
 
-In the DHMC and Turing columns, "–" means not yet translated. "–" in the differences column means the notebooks reproduce the book's results, apart from simulated data.
+"–" in the differences column means the notebooks reproduce the book's results, apart from simulated data.
+
+## Comparison with Stan and timing
+
+How the DynamicHMC and Turing translations compare with Stan, chapter by chapter:
+
+* **DHMC vs Stan** and **Turing vs Stan**: the number of models compared and the largest |z| over all their parameters, where z = (mean − mean_Stan) / sd_Stan. A translation counts as done when |z| stays below about 0.1. "–" means not yet translated; "0, –" means translated, without models to compare.
+* **Time**: elapsed seconds of the DynamicHMC and Turing runs (4 chains one after another, including Julia's compilation of each model's first run) and Stan's own time for its 4 chains, summed over the chapter's models. Compiling the Stan programs is not included.
+
+How the translated notebooks compare with the book, and where they deviate, is in each project's `docs/Todo.md`. The results of every model, and the scripts that produced them, are in [results/](results/README.md).
+
+<!-- chapters.jl table: start -->
+| Chapter | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan chains (s) |
+|:--|:-:|:-:|--:|--:|--:|
+| A first pass through the workflow | 1, 0.02 | – | 0.1 | – | 0.4 |
+| 1. Bayesian theory and Bayesian practice | 2, 0.10 | – | 0.1 | – | 0.1 |
+| 2. Statistical modeling and workflow | – | – | – | – | – |
+| 3. Computational tools | – | – | – | – | – |
+| 4. Introduction to workflow | – | – | – | – | – |
+| 5. Building and checking models | – | – | – | – | – |
+| 6. Using simulation | – | – | – | – | – |
+| 7. Prediction, generalization, and causal inference | – | – | – | – | – |
+| 8. Visualizing and checking fitted models | – | – | – | – | – |
+| 9. Comparing and improving models | – | – | – | – | – |
+| 10. Statistical inference and scientific inference | – | – | – | – | – |
+| 11. Fitting statistical models | – | – | – | – | – |
+| 12. Diagnosing and fixing problems with fitting | – | – | – | – | – |
+| 13. Approximate algorithms and approximate models | – | – | – | – | – |
+| 14. Simulation-based calibration checking | – | – | – | – | – |
+| 15. Statistical modeling as software development | – | – | – | – | – |
+| 16. Coding a series of models: movie ratings | – | – | – | – | – |
+| 17. Prior specification for regression models: sleep study | – | – | – | – | – |
+| 18. Predictive model checking and comparison: clinical trial | – | – | – | – | – |
+| 19. Building up to a hierarchical model: coronavirus testing | – | – | – | – | – |
+| 20. Using a fitted model for decision analysis | – | – | – | – | – |
+| 21. Posterior predictive checking: dogs | – | – | – | – | – |
+| 22. Incremental development and testing: cat adoptions | – | – | – | – | – |
+| 23. Debugging a model: World Cup football | – | – | – | – | – |
+| 24. LOO model checking and comparison: roaches | – | – | – | – | – |
+| 25. Model building and expansion: golf putting | – | – | – | – | – |
+| 26. Markov models for animal movement | – | – | – | – | – |
+| 27. Time-series decomposition for birthdays | – | – | – | – | – |
+| 28. Variable selection: student grades | – | – | – | – | – |
+| 29. No vehicles in the park | – | – | – | – | – |
+| 30. Planetary motion | – | – | – | – | – |
+| 31. SBC in model development | – | – | – | – | – |
+| **Total** | 3 | 0 | 0 | 0 | 1 |
+<!-- chapters.jl table: end -->
 
 ## Open items per chapter
 

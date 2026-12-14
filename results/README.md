@@ -24,3 +24,5 @@ julia --project=$HOME/.julia/dev/BayesianWorkflowDHMCPluto collect.jl "<notebook
 ```
 
 `chapters.jl` prints the per-chapter table; run it with a project that has CSV.jl and DataFrames.jl, e.g. `julia --project=$HOME/.julia/dev/BayesianWorkflowDHMCPluto chapters.jl`.
+
+`fill_readme.sh` puts that table into `../README.md`; `BW_CHAPTERS=0,1,2` limits it to the chapters listed.

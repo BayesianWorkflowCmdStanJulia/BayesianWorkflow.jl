@@ -4,6 +4,8 @@ using CSV, DataFrames, Printf
 S = @__DIR__
 nbs = [replace(f, ".jl" => "") for f in readdir(expanduser("~/.julia/dev/BayesianWorkflowCmdStanPluto/notebooks/BW")) if endswith(f, ".jl")]
 ch(nb) = parse(Int, split(split(nb, '-')[1], '.')[1])
+# BW_CHAPTERS="0,1,2": only these chapters' results (the others show as not translated)
+only = haskey(ENV, "BW_CHAPTERS") ? parse.(Int, split(ENV["BW_CHAPTERS"], ",")) : nothing
 titles = Dict(0 => "A first pass through the workflow", 1 => "Bayesian theory and Bayesian practice",
   2 => "Statistical modeling and workflow", 3 => "Computational tools", 4 => "Introduction to workflow",
   5 => "Building and checking models", 6 => "Using simulation", 7 => "Prediction, generalization, and causal inference",
@@ -26,6 +28,7 @@ function agg(p, col)
     for nb in nbs
         k = split(nb, '-')[1]; c = ch(nb)
         nn, nm, mz, ts, st = get(d, c, (0.0, 0.0, 0.0, 0.0, 0.0))
+        only === nothing || c in only || (d[c] = (nn, nm, mz, ts, st); continue)
         isfile(joinpath(S, p, k * "_nb.txt")) && (nn += 1)
         f = joinpath(S, p, k * "_cmp.csv")
         if isfile(f)
