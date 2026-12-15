@@ -126,11 +126,11 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 25. Model building and expansion: golf putting | 11, 0.09 | – | 184 | – | 67.0 |
 | 26. Markov models for animal movement | – | – | – | – | – |
 | 27. Time-series decomposition for birthdays | – | – | – | – | – |
-| 28. Variable selection: student grades | – | – | – | – | – |
+| 28. Variable selection: student grades | 8, 0.11 | – | 94.6 | – | 25.7 |
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 371 | 0 | 3398 | 0 | 6894 |
+| **Total** | 379 | 0 | 3493 | 0 | 6920 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
