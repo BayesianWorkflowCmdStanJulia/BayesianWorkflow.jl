@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+fit_betabinomial2b,14.571499583000001,5.581400958,17.269,0.855317542
+fit_betabinomial2,10.997980125,4.707205792,17.88,0.170251958
