@@ -121,7 +121,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 20. Using a fitted model for decision analysis | 1, 0.04 | – | 4.4 | – | 13.2 |
 | 21. Posterior predictive checking: dogs | 14, 0.10 | – | 191 | – | 324 |
 | 22. Incremental development and testing: cat adoptions | – | – | – | – | – |
-| 23. Debugging a model: World Cup football | – | – | – | – | – |
+| 23. Debugging a model: World Cup football | 20, 0.09 | – | 159 | – | 429 |
 | 24. LOO model checking and comparison: roaches | – | – | – | – | – |
 | 25. Model building and expansion: golf putting | – | – | – | – | – |
 | 26. Markov models for animal movement | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 317 | 0 | 2605 | 0 | 5062 |
+| **Total** | 337 | 0 | 2764 | 0 | 5491 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
