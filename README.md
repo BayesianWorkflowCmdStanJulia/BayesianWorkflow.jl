@@ -1,45 +1,64 @@
 # BayesianWorkflow.jl
 
+[![CI](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/actions/workflows/CI.yml)
+
 ## Purpose
 
-*Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow). The BayesianWorkflowCmdStanJulia organization offers Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package with the functions and datasets its notebooks use.
+*Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow). The BayesianWorkflowCmdStanJulia organization offers Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package that its notebooks load.
 
-BayesianWorkflow.jl is the entry point to these projects. It is not a package and will not be registered: this README describes the projects, compares their results with the book, and lists, per chapter, what still differs. It plays the same role as the READMEs of [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v5 and [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v1.
+BayesianWorkflow.jl is the entry point to these projects, and the package they share. This README describes the projects, compares their results with the book, and lists, per chapter, what still differs. The package holds the book's datasets and the functions that do not depend on how a model is sampled (summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration, the plots); each project's support package adds its sampler on top (see [The package](#the-package)). It plays the same role as [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6.
 
 ## The projects
 
 | Project | Models written in | Support package | Status |
 |:--|:--|:--|:--|
 | [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) | Stan, run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7 | [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl) (registration in progress) | available: 110 notebooks, chapters 1 to 31 |
-| [BayesianWorkflowDHMCPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPluto.jl) | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [BayesianWorkflowDHMCPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPlutoSupport.jl) (not registered) | in progress: getting-started notebook only |
+| [BayesianWorkflowDHMCPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPluto.jl) | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [BayesianWorkflowDHMCPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPlutoSupport.jl) (not registered) | available: 110 notebooks, chapters 1 to 31 |
 | [BayesianWorkflowTuringPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) `@model`s | [BayesianWorkflowTuringPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPlutoSupport.jl) (not registered) | in progress: getting-started notebook only |
 
 **BayesianWorkflowCmdStanPluto** is the reference project. Its models are the book's Stan programs, and Stan versions of the book's `brms` and `rstanarm` models with their default priors. Its 110 notebooks cover all 31 chapters: one notebook per chapter for Part 1, one per section with code for Parts 2 and 3, and one per main part of each case study in Part 4, plus a first pass through the workflow and a selection of exercises. They were checked against the book's numbers and figures; the project's [docs/Todo.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/blob/main/docs/Todo.md) lists, per chapter, what is not covered and what differs.
 
-**BayesianWorkflowDHMCPluto** (in progress) will translate the Stan models of the CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
+**BayesianWorkflowDHMCPluto** translates the Stan models of all 110 CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS. How each model compares with Stan is in [Comparison with Stan and timing](#comparison-with-stan-and-timing).
 
-**BayesianWorkflowTuringPluto** (in progress) will translate the same models into Turing.jl.
+**BayesianWorkflowTuringPluto** (in progress) will translate the same models into Turing.jl. So far it has one notebook, `00-Getting started.jl`: the linear regression of the first pass through the workflow, translated and compared with Stan.
 
-So far each of the two projects has one notebook, `00-Getting started.jl`: the linear regression of the first pass through the workflow, translated and compared with Stan. Their `docs/Todo.md` lists the translation status of every CmdStan notebook.
+Each project's `docs/Todo.md` lists the translation status of every CmdStan notebook.
 
 As in the StatisticalRethinking and RegressionAndOtherStories projects, the DynamicHMC and Turing notebooks end with the Stan version of their models. With `BWP_STAN=true` (and a CmdStan installation) they run both, show the posteriors side by side (`compare_with_stan`) and time both runs (`stan_timing`). Without it, they need neither CmdStan.jl nor CmdStan.
 
-## The support packages
+## The package
 
-All three support packages hold the datasets of the book's repository used by the notebooks (`bw_datadir`) and the same general helpers: `link`, `simulate`, `hpdi`, `PI`, `lppd`, `psisloo`, `waic`, `model_summary` and the plotting functions (`trankplot`, `pairplot`, `plot_model_coef`, …, with Makie.jl as an extension). They also share the workflow diagnostics the book uses: rank-normalized R-hat, bulk and tail ESS and MCSE (`rhat`, `ess_bulk`, `ess_tail`, `mcse_mean`, `draws_summary`), PSIS-LOO with LOO-PIT, `loo_compare` and `stacking_weights`, and the SBC ranks, gamma statistic and ECDF bands (`sbc_rank`, `sbc_gamma`, `sbc_ecdf_band`, `sbc_plot`). They differ in how models are run:
+BayesianWorkflow.jl re-exports CSV.jl, DataFrames.jl, Distributions.jl, StatsBase.jl, Statistics, Random, LinearAlgebra, NamedArrays.jl, KernelDensity.jl and LaTeXStrings.jl, and adds:
 
-* **BayesianWorkflowCmdStanPlutoSupport**: shared code on top of CmdStan.jl, in the extension `CmdStanExt` that loads with `using CmdStan` (`posterior_df`, `fit_summary`, `draws_matrix`, `stanc_warnings`, `sbc_run`, …).
-* **BayesianWorkflowDHMCPlutoSupport**: `dhmc_sample`, `dhmc_quap`, `posterior_df`, `pointwise_loglik`, `draws_matrix` and the Stan-like `*_lpmf` functions. CmdStan.jl is a weak dependency, for the comparison with Stan (`compare_with_stan`).
-* **BayesianWorkflowTuringPlutoSupport**: `turing_sample`, `turing_quap`, `posterior_df`, `pointwise_loglik` and `draws_matrix` for Turing chains. CmdStan.jl is again a weak dependency.
+* **Data**: the datasets of the book's repository that the notebooks use, in `data/` (`bw_datadir("golf", "golf_data.txt")`; [data/README.md](data/README.md) lists them).
+* **Summaries**: `model_summary`, `post_summary`, `hpdi`, `link`, `simulate`, `add_affine!`, `spin` (shortest posterior interval).
+* **Convergence diagnostics** as in the posterior R package, on an iterations × chains matrix (`draws_matrix`): rank-normalized `rhat`, `ess_bulk`, `ess_tail`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
+* **Model checking and comparison**: `lppd`, `psisloo`, `waic`, `importance_weights`, `loo_pit`, `pit_ecdf_band`, `pit_discrete`, `pav`, `loo_compare`, `stacking_weights`, `loglik`.
+* **Simulation-based calibration**: `sbc_rank`, `sbc_gamma`, `sbc_gamma_threshold`, `sbc_ecdf_band`.
+* **Comparing two posteriors**: `compare_posteriors`, `compare_transformed`.
+* **Stan-style log densities** for models written in Julia: `binomial_logit_lpmf`, `poisson_log_lpmf`, `neg_binomial_2_log_lpmf`, `bernoulli_logit_sum`, `bernoulli_log_sum`, `guessing_lpmf`, `normal_lpdf_sum`, `student_t_lpdf`, `normal_interval_lpdf`, and `logistic`, `logsumexp`, `log1pexp`, `logaddexp`, `log1mexp`.
+* **Transforms and quadrature**: `sum_to_zero`, `sum_to_zero_adjoint`, `gauss_hermite`, `gauss_legendre`, and the Hilbert-space GP basis `PHI`, `PHI_periodic`, `diagSPD_EQ`.
+* **Generic functions** that the support packages add methods to: `posterior_df`, `distr`, `pointwise_loglik`, `divergences`, `divergent_draws`, `diagnostics`, `compare_with_stan`.
 
-`sbc_run`, which runs a whole simulation-based calibration check, so far exists only for CmdStan.jl; the DynamicHMC and Turing versions are needed for the SBC notebooks (chapters 14 and 31).
+Two package extensions load with the package they need:
 
-The DynamicHMC and Turing support packages come from the RegressionAndOtherStories and StatisticalRethinking DynamicHMC and Turing support packages, with the workflow diagnostics of BayesianWorkflowCmdStanPlutoSupport added. Collecting only what each project uses keeps its dependency tree small.
+* **CmdStan.jl** (`using CmdStan`): `posterior_df`, `fit_summary`, `distr`, `draws_matrix`, `loglik` and `stanc_warnings` for CmdStan.jl results. Stan chains that stopped early are left out, with a warning (`incomplete_chains`).
+* **Makie.jl** (`using CairoMakie`, or another Makie backend): `trankplot`, `plot_chains`, `sbc_plot`, `pit_ecdf!`, `rootogram!`, `reliability_diagram!`, `powerscale_dens`.
+
+Every exported function has a docstring (`?psisloo` in the REPL).
+
+### The support packages
+
+Each project's notebooks load one support package, which re-exports BayesianWorkflow.jl and adds what depends on the sampler:
+
+* **BayesianWorkflowCmdStanPlutoSupport** re-exports CmdStan.jl as well, so the Stan methods above are always there, and adds `sbc_run` (simulation-based calibration of a `StanModel`).
+* **BayesianWorkflowDHMCPlutoSupport**: `dhmc_sample`, `dhmc_summary`, `tree_summary`, `dhmc_quap`, `dhmc_laplace`, `advi`, `pathfinder`, `dhmc_sbc_run`, `Regression`, `OrderedVector`, and the DynamicHMC methods of `posterior_df`, `pointwise_loglik`, `draws_matrix` and `diagnostics`. With `using CmdStan` it adds `compare_with_stan`.
+* **BayesianWorkflowTuringPlutoSupport**: `turing_sample`, `turing_quap`, and the Turing methods of `posterior_df`, `pointwise_loglik` and `draws_matrix`. With `using CmdStan` it adds `compare_with_stan`. It still carries its own copies of the shared functions; it moves onto BayesianWorkflow.jl next.
 
 ## Which project to use
 
 * To follow the book with the models it runs (the book's code uses Stan, directly or through `brms` and `rstanarm`), use the **CmdStan** project. It needs a CmdStan installation (≥ 2.40).
-* To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project (in progress).
+* To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project.
 * To use a probabilistic programming language in Julia, use the **Turing** project (in progress).
 
 All three run on Julia 1.11 or later. The notebooks activate their project's environment (`~/.julia/dev/<project>`), so clone the project into `~/.julia/dev`, with its support package next to it: `Project.toml` finds the support package through `[sources]`. Each project's README shows how.
@@ -149,7 +168,17 @@ The comparison of the CmdStan notebooks with the book left these differences (th
 
 ## Installation
 
-To work through the book, install one of the projects as its README shows. BayesianWorkflow.jl itself has no code and is not needed.
+To work through the book, install one of the projects as its README shows; its support package brings BayesianWorkflow.jl along.
+
+To use the package on its own (Julia 1.11 or later):
+
+```julia
+using Pkg
+Pkg.add("BayesianWorkflow")
+using BayesianWorkflow
+```
+
+Until it is registered, install it from GitHub with `Pkg.add(url = "https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl")`.
 
 ## References
 
