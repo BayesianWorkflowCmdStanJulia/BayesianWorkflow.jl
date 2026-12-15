@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+bioassay,0.096769833,0.891935292,0.238,0.759629792
+schools_nc,0.226908832,0.181882333,0.169,0.01848775

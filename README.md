@@ -111,7 +111,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 10. Statistical inference and scientific inference | 2, 0.10 | – | 0.1 | – | 0.1 |
 | 11. Fitting statistical models | – | – | – | – | – |
 | 12. Diagnosing and fixing problems with fitting | – | – | – | – | – |
-| 13. Approximate algorithms and approximate models | – | – | – | – | – |
+| 13. Approximate algorithms and approximate models | 19, 0.53 | – | 336 | – | 446 |
 | 14. Simulation-based calibration checking | – | – | – | – | – |
 | 15. Statistical modeling as software development | – | – | – | – | – |
 | 16. Coding a series of models: movie ratings | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 103 | 0 | 517 | 0 | 247 |
+| **Total** | 122 | 0 | 853 | 0 | 694 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
