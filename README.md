@@ -109,7 +109,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 8. Visualizing and checking fitted models | 21, 0.23 | – | 136 | – | 45.0 |
 | 9. Comparing and improving models | – | – | – | – | – |
 | 10. Statistical inference and scientific inference | 2, 0.10 | – | 0.1 | – | 0.1 |
-| 11. Fitting statistical models | – | – | – | – | – |
+| 11. Fitting statistical models | 10, 0.08 | – | 251 | – | 407 |
 | 12. Diagnosing and fixing problems with fitting | – | – | – | – | – |
 | 13. Approximate algorithms and approximate models | 19, 0.53 | – | 336 | – | 446 |
 | 14. Simulation-based calibration checking | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 122 | 0 | 853 | 0 | 694 |
+| **Total** | 132 | 0 | 1104 | 0 | 1101 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter

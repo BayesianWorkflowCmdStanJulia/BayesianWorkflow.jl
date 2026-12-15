@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+schools_centered,0.473408624,0.763593666,0.41900000000000004,0.801193625
+schools_noncentered,0.18055458400000002,0.165564833,0.17,0.022793125
