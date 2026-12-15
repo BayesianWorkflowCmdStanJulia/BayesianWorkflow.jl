@@ -1,0 +1,4 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+logistic_first,0.098844335,1.121706292,0.093,0.978867416
+logistic_merged_intercept,0.110040333,0.222856583,0.097,0.020627584
+logistic_fixed_prior,0.107022042,0.158240416,0.10600000000000001,0.023472084
