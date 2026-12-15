@@ -127,10 +127,10 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 26. Markov models for animal movement | – | – | – | – | – |
 | 27. Time-series decomposition for birthdays | – | – | – | – | – |
 | 28. Variable selection: student grades | 8, 0.11 | – | 94.6 | – | 25.7 |
-| 29. No vehicles in the park | – | – | – | – | – |
+| 29. No vehicles in the park | 4, 0.26 | – | 698 | – | 3404 |
 | 30. Planetary motion | 2, 0.04 | – | 17.4 | – | 416 |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 381 | 0 | 3510 | 0 | 7335 |
+| **Total** | 385 | 0 | 4208 | 0 | 10739 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
