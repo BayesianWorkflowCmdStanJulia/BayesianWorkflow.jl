@@ -119,7 +119,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 18. Predictive model checking and comparison: clinical trial | 14, 0.14 | – | 112 | – | 168 |
 | 19. Building up to a hierarchical model: coronavirus testing | 7, 0.12 | – | 107 | – | 242 |
 | 20. Using a fitted model for decision analysis | 1, 0.04 | – | 4.4 | – | 13.2 |
-| 21. Posterior predictive checking: dogs | – | – | – | – | – |
+| 21. Posterior predictive checking: dogs | 14, 0.10 | – | 191 | – | 324 |
 | 22. Incremental development and testing: cat adoptions | – | – | – | – | – |
 | 23. Debugging a model: World Cup football | – | – | – | – | – |
 | 24. LOO model checking and comparison: roaches | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 303 | 0 | 2414 | 0 | 4739 |
+| **Total** | 317 | 0 | 2605 | 0 | 5062 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
