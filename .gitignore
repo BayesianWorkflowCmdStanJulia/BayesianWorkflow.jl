@@ -1,3 +1,4 @@
 .DS_Store
 results/*/*.log
 results/*/progress.txt
+Manifest.toml
