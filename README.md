@@ -115,7 +115,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 14. Simulation-based calibration checking | – | – | – | – | – |
 | 15. Statistical modeling as software development | 15, 0.07 | – | 2.0 | – | 2.3 |
 | 16. Coding a series of models: movie ratings | 5, 0.07 | – | 35.2 | – | 42.9 |
-| 17. Prior specification for regression models: sleep study | – | – | – | – | – |
+| 17. Prior specification for regression models: sleep study | 16, 0.07 | – | 60.3 | – | 84.1 |
 | 18. Predictive model checking and comparison: clinical trial | – | – | – | – | – |
 | 19. Building up to a hierarchical model: coronavirus testing | – | – | – | – | – |
 | 20. Using a fitted model for decision analysis | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 257 | 0 | 2124 | 0 | 4207 |
+| **Total** | 273 | 0 | 2184 | 0 | 4292 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
