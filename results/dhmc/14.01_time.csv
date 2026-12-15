@@ -1,0 +1,2 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+normal,0.013608751,0.641697916,0.045000000000000005,0.660646625
