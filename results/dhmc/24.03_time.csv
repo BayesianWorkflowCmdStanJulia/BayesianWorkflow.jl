@@ -1,0 +1,5 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+Poisson,0.6680034979999999,2.218349167,5.095,0.929797666
+Negative binomial,1.472985624,1.347303916,5.013,0.017410792
+Zero-inflated negative binomial,5.523142124,2.385778916,9.041,0.024755834
+ZINB without treatment,5.546513416,2.397667625,9.02,0.023359625

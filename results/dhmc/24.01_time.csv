@@ -1,0 +1,6 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+Poisson full model,0.634426834,1.967649458,4.722,0.86270225
+Poisson without senior,0.51661875,1.336185125,5.004,0.019431875
+Poisson without treatment,0.460673999,1.275883,4.763,0.019551
+Poisson without sqrt(roach1),0.33984616700000003,1.115801875,4.153,0.020239833
+Negative binomial full model,1.583129915,1.477040292,5.550000000000001,0.015466541

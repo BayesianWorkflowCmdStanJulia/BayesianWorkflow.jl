@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+Poisson varying intercepts,39.256484833,19.624201,69.851,0.581661791
+Negative binomial,1.7577246679999998,1.361219459,4.881,0.203210375
