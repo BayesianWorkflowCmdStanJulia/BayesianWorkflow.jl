@@ -1,8 +1,9 @@
 # Plan: BayesianWorkflow.jl as the shared package, and the three support packages
 
-Status: draft, 15 December 2026. No decisions taken yet (section 5). This plan
-follows `docs/v6_plan.md` of StatisticalRethinking.jl, which does the same for
-the StatisticalRethinking projects.
+Status: 15 December 2026. Decisions D1–D6 taken as recommended (section 5).
+Step 1 (BayesianWorkflow.jl v0.1.0, branch `pkg`) is done; the other steps are
+open. This plan follows `docs/v6_plan.md` of StatisticalRethinking.jl, which
+does the same for the StatisticalRethinking projects.
 
 ## Goal
 
@@ -139,9 +140,13 @@ numbers or draws; the Turing translation will need them too):
 * transforms and quadrature: `sum_to_zero`, `sum_to_zero_adjoint`,
   `gauss_hermite`, `gauss_legendre`, the HSGP basis `PHI`, `PHI_periodic`,
   `diagSPD_EQ`;
-* summaries of a draws table: `post_summary`, `post_means`, `add_affine!`,
-  `draws_nt`, `spin`, `pav`, `pit_discrete`, `diagnostics`, `divergences`,
-  `divergent_draws`.
+* summaries of a draws table: `post_summary`, `add_affine!`, `spin`, `pav`,
+  `pit_discrete`.
+* `diagnostics`, `divergences` and `divergent_draws` take a DynamicHMC result,
+  and `post_means`, `draws_nt` and `lp_draws` need its transformation, so they
+  stay in the DHMC package; BayesianWorkflow.jl declares the first three as
+  generic functions, so that the Turing package (and a CmdStan method) can add
+  their own.
 
 **Used by one project only, and sampler-specific:**
 
@@ -189,9 +194,8 @@ BayesianWorkflow.jl/
     loo/                 lppd, psis, pit, loo_compare, stacking_weights,
                          sample_dataframe
     diagnostics/         posterior.jl (rhat, ess_*, mcse_*, draws_summary),
-                         sbc.jl, summaries.jl (post_summary, post_means,
-                         diagnostics, divergences, spin, ...)
-    checks/              pav, pit_discrete, compare_posteriors,
+                         sbc.jl, summaries.jl (post_summary, add_affine!)
+    checks/              spin, pav, pit_discrete, compare_posteriors,
                          compare_transformed
     lpdf/                the *_lpmf and *_lpdf functions
     transforms/          sum_to_zero, gauss_hermite, gauss_legendre, HSGP basis
@@ -273,6 +277,8 @@ StatsFuns functions the notebooks use (`logistic`, `logsumexp`, `log1pexp`,
     `draws_array`, `dhmc_elapsed`;
   * `dhmc_sample_inits`, `dhmc_sample_stan_inits`, `dhmc_sample_gradient`,
     `stan_init`, `combine_results`, `ManualGradient`;
+  * `diagnostics`, `divergences`, `divergent_draws` (methods for a
+    `DHMCResult`), `post_means`, `draws_nt`, `lp_draws`;
   * `DHMCQuap`, `dhmc_quap`, `dhmc_laplace`, `optim_runs`, `optim_init`,
     `laplace_pareto_k`, `advi`, `pathfinder`;
   * `Regression` with `transformation`, `OrderedVector`, `dhmc_sbc_run`;
@@ -348,7 +354,7 @@ Each step leaves all three notebook projects running.
      DHMC project is complete).
    * Each support README shrinks to its sampler-specific functions.
 
-## 5. Decisions (open; recommendations in bold)
+## 5. Decisions (taken 15 December 2026, as recommended)
 
 * **D1. Where the shared code goes.** **BayesianWorkflow.jl becomes a package
   (v0.1.0)**, as StatisticalRethinking.jl v6. This reverses the README's "will
@@ -371,3 +377,18 @@ Each step leaves all three notebook projects running.
   registered**: nothing is registered yet, so no breaking release is needed.
   The registration of the DHMC and Turing support packages stays on hold until
   the user says otherwise.
+
+## 6. Notes from step 1
+
+* `compare_posteriors` and `compare_transformed` now require `labels` (as in
+  StatisticalRethinking.jl v6). In step 2 the DHMC `compare_with_stan` passes
+  `labels = ("dhmc", "stan")`, and the six DHMC notebook calls of
+  `compare_posteriors` and the one of `compare_transformed` get the keyword.
+* `incomplete_chains(fit)` (CmdStan extension) gives the chains each
+  `compare_with_stan` reports as `dropped_chains`.
+* D5 removed `PI`, `lin`, `logprob`, `meanlowerupper`, `estimparam`, `scale!`,
+  `scale_df_cols!`, `summary_value`, `compare_models`, `plot_model_coef`,
+  `pairplot`, `getellipsepoints`, `categorical_logit_lpmf` and
+  `ordered_logistic_lpmf` (a separate commit on branch `pkg`).
+* The README still says BayesianWorkflow.jl is not a package; that changes in
+  step 6.
