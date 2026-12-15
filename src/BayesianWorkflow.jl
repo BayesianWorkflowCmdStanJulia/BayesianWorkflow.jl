@@ -34,7 +34,7 @@ using Reexport
 @reexport using NamedArrays, KernelDensity, LaTeXStrings
 
 using PSIS: PSIS
-using StatsFuns: logistic, logsumexp, log1pexp, softmax, logaddexp, log1mexp
+using StatsFuns: logistic, logsumexp, log1pexp, logaddexp, log1mexp
 using SpecialFunctions: loggamma, logabsbinomial
 using CategoricalArrays: CategoricalArrays
 using DocStringExtensions: SIGNATURES
@@ -61,16 +61,9 @@ include("interface.jl")
 
 # General helpers
 include("general/hpdi.jl")
-include("general/PI.jl")
 include("general/link.jl")
-include("general/lin.jl")
-include("general/estimparam.jl")
-include("general/meanlowerupper.jl")
 include("general/simulate.jl")
-include("general/logprob.jl")
 include("general/model_summary.jl")
-include("general/scale.jl")
-include("general/summary_value.jl")
 
 # Model checking and comparison: lppd, PSIS-LOO, LOO-PIT, WAIC, loo_compare and stacking
 include("loo/lppd.jl")
@@ -78,7 +71,7 @@ include("loo/psis.jl")
 include("loo/pit.jl")
 include("loo/loo_compare.jl")
 include("loo/sample_dataframe.jl")
-include("loo/compare_models.jl")
+include("loo/loglik.jl")
 
 # Convergence diagnostics, ESS and MCSE (posterior package), SBC, summaries of draws
 include("diagnostics/posterior.jl")
@@ -114,13 +107,11 @@ export
     logistic,
     logsumexp,
     log1pexp,
-    softmax,
     logaddexp,
     log1mexp,
     posterior_df,
     fit_summary,
     stanc_warnings,
-    summary_value,
     distr,
     pointwise_loglik,
     divergences,
@@ -132,9 +123,7 @@ export
     compare_with_stan,
     binomial_logit_lpmf,
     poisson_log_lpmf,
-    categorical_logit_lpmf,
     neg_binomial_2_log_lpmf,
-    ordered_logistic_lpmf,
     bernoulli_logit_sum,
     bernoulli_log_sum,
     guessing_lpmf,

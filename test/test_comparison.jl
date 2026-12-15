@@ -15,14 +15,8 @@ end
     @test sample(Random.Xoshiro(2), df, 5) == sample(Random.Xoshiro(2), df, 5)
 end
 
-@testset "logistic and summary_value" begin
+@testset "logistic" begin
     @test logistic(0.0) == 0.5
-    ms = DataFrame(parameters = ["a", "b"], mean = [1.0, 2.0], std = [0.1, 0.2])
-    @test summary_value(ms, :b, :mean) == 2.0
-    @test summary_value(ms, "a", "std") == 0.1
-    fs = DataFrame(name = ["a", "b[1]"], Mean = [1.0, 3.0])
-    @test summary_value(fs, "b[1]", :Mean) == 3.0
-    @test_throws ArgumentError summary_value(ms, :c, :mean)
 end
 
 @testset "psisloo and waic" begin
@@ -50,22 +44,3 @@ end
         (good = 2, ok = 2, bad = 2, very_bad = 3)
 end
 
-@testset "compare_models" begin
-    Random.seed!(1)
-    y = randn(30)
-    # Log likelihoods of two models for the same observations: a good and a poor one
-    good = [logpdf(Normal(0.0 + 0.05randn(), 1.0), yi) for _ in 1:500, yi in y]
-    poor = [logpdf(Normal(2.0 + 0.05randn(), 1.0), yi) for _ in 1:500, yi in y]
-    for criterion in (:WAIC, :PSIS)
-        c = compare_models("poor" => poor, "good" => good; criterion)
-        @test c.model == ["good", "poor"]
-        @test names(c) == ["model", string(criterion), "SE", "d$(criterion)", "dSE", "p$(criterion)", "weight"]
-        @test ismissing(c.dSE[1]) && c.dSE[2] > 0
-        @test c[1, "d$(criterion)"] == 0
-        @test c.weight[1] > 0.99
-    end
-    c = compare_models("good" => good; digits = nothing)
-    @test c.WAIC[1] ≈ waic(good).WAIC
-    @test loglik(good) === good
-    @test_throws ArgumentError compare_models("good" => good; criterion = :LOO)
-end

@@ -56,11 +56,7 @@
         @test size(dm) == (1000, 4) && dm[:, 1] == post.mu[1:1000]
         @test rhat(dm) < 1.05
 
-        s, f = plot_model_coef([fit, fit], [:mu, :sigma])
-        @test f isa Figure
-        @test s[1].mu.mean ≈ mean(post.mu)
-
-        # loglik and compare_models with a StanResult and a QuapResult
+        # loglik of a StanResult and a QuapResult
         ll_model = "
         data { int N; vector[N] y; real mu0; }
         parameters { real<lower=0> sigma; }
@@ -72,8 +68,6 @@
         q_poor = quap(mll; data = (data..., mu0 = 0.0), init = (sigma = 3.0,), seed = 1)
         @test size(loglik(fit_good)) == (4000, 50)
         @test size(loglik(q_poor), 2) == 50
-        c = compare_models("poor" => q_poor, "good" => fit_good)
-        @test c.model == ["good", "poor"]
     else
         @info "CMDSTAN not set: skipping the CmdStan.jl tests"
     end
