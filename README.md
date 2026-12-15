@@ -123,14 +123,14 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 22. Incremental development and testing: cat adoptions | 12, 0.07 | – | 392 | – | 1208 |
 | 23. Debugging a model: World Cup football | 20, 0.09 | – | 159 | – | 429 |
 | 24. LOO model checking and comparison: roaches | 11, 0.09 | – | 57.8 | – | 127 |
-| 25. Model building and expansion: golf putting | – | – | – | – | – |
+| 25. Model building and expansion: golf putting | 11, 0.09 | – | 184 | – | 67.0 |
 | 26. Markov models for animal movement | – | – | – | – | – |
 | 27. Time-series decomposition for birthdays | – | – | – | – | – |
 | 28. Variable selection: student grades | – | – | – | – | – |
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 360 | 0 | 3214 | 0 | 6827 |
+| **Total** | 371 | 0 | 3398 | 0 | 6894 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter

@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+golf_logistic,0.131865375,0.938806084,0.098,1.504450083
+golf_angle_binomial,0.05581075,0.087300625,0.053,0.02429075
