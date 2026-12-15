@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+shark_hmm_model,43.568589875,109.460146625,425.375,8.188498625
+shark_hmm_cov,249.267173249,417.526524959,1594.7,9.67129925

@@ -124,13 +124,13 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 23. Debugging a model: World Cup football | 20, 0.09 | – | 159 | – | 429 |
 | 24. LOO model checking and comparison: roaches | 11, 0.09 | – | 57.8 | – | 127 |
 | 25. Model building and expansion: golf putting | 11, 0.09 | – | 184 | – | 67.0 |
-| 26. Markov models for animal movement | – | – | – | – | – |
+| 26. Markov models for animal movement | 8, 0.07 | – | 1086 | – | 8553 |
 | 27. Time-series decomposition for birthdays | – | – | – | – | – |
 | 28. Variable selection: student grades | 8, 0.11 | – | 94.6 | – | 25.7 |
 | 29. No vehicles in the park | 4, 0.26 | – | 698 | – | 3404 |
 | 30. Planetary motion | 2, 0.04 | – | 17.4 | – | 416 |
 | 31. SBC in model development | 7, 0.22 | – | 1.6 | – | 4.4 |
-| **Total** | 392 | 0 | 4209 | 0 | 10743 |
+| **Total** | 400 | 0 | 5295 | 0 | 19296 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
