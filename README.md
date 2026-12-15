@@ -113,7 +113,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 12. Diagnosing and fixing problems with fitting | 73, 296.01 | – | 599 | – | 2896 |
 | 13. Approximate algorithms and approximate models | 19, 0.53 | – | 336 | – | 446 |
 | 14. Simulation-based calibration checking | – | – | – | – | – |
-| 15. Statistical modeling as software development | – | – | – | – | – |
+| 15. Statistical modeling as software development | 15, 0.07 | – | 2.0 | – | 2.3 |
 | 16. Coding a series of models: movie ratings | – | – | – | – | – |
 | 17. Prior specification for regression models: sleep study | – | – | – | – | – |
 | 18. Predictive model checking and comparison: clinical trial | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 205 | 0 | 1703 | 0 | 3997 |
+| **Total** | 220 | 0 | 1705 | 0 | 3999 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter

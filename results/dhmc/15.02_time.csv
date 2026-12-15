@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+normal,0.236762999,1.571949042,0.039,1.924128083
+student_t,0.55071375,0.082554917,0.078,0.044794792
