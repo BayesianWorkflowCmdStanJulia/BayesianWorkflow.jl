@@ -128,9 +128,9 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 27. Time-series decomposition for birthdays | – | – | – | – | – |
 | 28. Variable selection: student grades | 8, 0.11 | – | 94.6 | – | 25.7 |
 | 29. No vehicles in the park | – | – | – | – | – |
-| 30. Planetary motion | – | – | – | – | – |
+| 30. Planetary motion | 2, 0.04 | – | 17.4 | – | 416 |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 379 | 0 | 3493 | 0 | 6920 |
+| **Total** | 381 | 0 | 3510 | 0 | 7335 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
