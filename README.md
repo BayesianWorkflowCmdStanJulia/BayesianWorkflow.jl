@@ -118,7 +118,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 17. Prior specification for regression models: sleep study | 16, 0.07 | – | 60.3 | – | 84.1 |
 | 18. Predictive model checking and comparison: clinical trial | – | – | – | – | – |
 | 19. Building up to a hierarchical model: coronavirus testing | – | – | – | – | – |
-| 20. Using a fitted model for decision analysis | – | – | – | – | – |
+| 20. Using a fitted model for decision analysis | 1, 0.04 | – | 4.4 | – | 13.2 |
 | 21. Posterior predictive checking: dogs | – | – | – | – | – |
 | 22. Incremental development and testing: cat adoptions | – | – | – | – | – |
 | 23. Debugging a model: World Cup football | – | – | – | – | – |
@@ -130,7 +130,7 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | – | – | – | – | – |
 | 30. Planetary motion | – | – | – | – | – |
 | 31. SBC in model development | – | – | – | – | – |
-| **Total** | 273 | 0 | 2184 | 0 | 4292 |
+| **Total** | 274 | 0 | 2189 | 0 | 4305 |
 <!-- chapters.jl table: end -->
 
 ## Open items per chapter
