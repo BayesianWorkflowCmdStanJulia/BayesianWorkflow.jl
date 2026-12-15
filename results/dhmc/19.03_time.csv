@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+prior_sensitivity_0.5_0.5,4.991079666,3.013897833,9.675,4.272234917
+prior_sensitivity_1_1,6.7175048760000005,3.461543917,12.656,3.317338

@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+santa_clara_hier_weak,19.145548875,5.763273791,17.534,0.56496625
+santa_clara_hier_strong,7.834490375,3.192368834,8.824,0.011440125

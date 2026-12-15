@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+santa_clara_apr11,0.482291166,0.733003625,1.0310000000000001,0.608967708
+santa_clara_apr27,0.209848791,0.236115,0.641,0.015381666
