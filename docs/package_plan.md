@@ -45,7 +45,9 @@ These are the versions surveyed:
   `ext/CmdStanExt.jl`
 * Turing support v0.1.0, commit `7d2e347`
 
-None of the four is registered in General yet. The registration of the DHMC
+None of the four is registered in General yet. (Later that day CmdStan support
+v0.1.0 was registered, from commit `15c2411`; v0.2.0 at `ca1c495` never was. See
+section 7.) The registration of the DHMC
 and Turing support packages is on hold.
 
 ### 1.1 BayesianWorkflow.jl
@@ -252,7 +254,7 @@ StatsFuns functions the notebooks use (`logistic`, `logsumexp`, `log1pexp`,
   `posterior.jl`).
 * Julia compat: `1.11`, as the notebook projects.
 
-### 2.2 BayesianWorkflowCmdStanPlutoSupport (next version 0.3.0)
+### 2.2 BayesianWorkflowCmdStanPlutoSupport (next version 0.2.0)
 
 * Depends on `BayesianWorkflow = "0.1"` and CmdStan, and does
   `@reexport using BayesianWorkflow, CmdStan`.
@@ -392,3 +394,23 @@ Each step leaves all three notebook projects running.
   `ordered_logistic_lpmf` (a separate commit on branch `pkg`).
 * The README still says BayesianWorkflow.jl is not a package; that changes in
   step 6.
+
+## 7. Status, 16 December 2026
+
+* BayesianWorkflow.jl v0.1.0 (commit `7a52b11`) passed AutoMerge in General
+  ([#180691](https://github.com/JuliaRegistries/General/pull/180691)); it merges
+  after the 3-day waiting period, about 19 December.
+* CmdStan support v0.1.0 is registered (commit `15c2411`,
+  [#180228](https://github.com/JuliaRegistries/General/pull/180228)). Its next
+  version is therefore 0.2.0, not 0.3.0 (AutoMerge wants no skipped versions);
+  the branch `v0.3` was released as 0.2.0. TagBot cannot tag v0.1.0 with the
+  workflow token, because `15c2411` has other workflow files than `main`: tag it
+  by hand, or give TagBot a deploy key.
+* For the same reason, BayesianWorkflow.jl's workflow files should not change on
+  `main` until TagBot has tagged v0.1.0.
+* All three support packages pass CI and the lowest-versions (Downgrade) job on
+  `main`. They still find BayesianWorkflow.jl through `[sources]`: remove it, and
+  the extra checkout of BayesianWorkflow.jl in CI.yml and Downgrade.yml, before
+  registering each.
+* The notebook READMEs list BayesianWorkflow.jl among the repositories to clone
+  until the support packages drop `[sources]`.

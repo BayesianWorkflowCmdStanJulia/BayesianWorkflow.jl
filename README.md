@@ -12,7 +12,7 @@ BayesianWorkflow.jl is the entry point to these projects, and the package they s
 
 | Project | Models written in | Support package | Status |
 |:--|:--|:--|:--|
-| [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) | Stan, run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7 | [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl) (registration in progress) | available: 110 notebooks, chapters 1 to 31 |
+| [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) | Stan, run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7 | [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl) (registered) | available: 110 notebooks, chapters 1 to 31 |
 | [BayesianWorkflowDHMCPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPluto.jl) | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [BayesianWorkflowDHMCPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPlutoSupport.jl) (not registered) | available: 110 notebooks, chapters 1 to 31 |
 | [BayesianWorkflowTuringPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) `@model`s | [BayesianWorkflowTuringPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPlutoSupport.jl) (not registered) | in progress: getting-started notebook only |
 
@@ -53,7 +53,7 @@ Each project's notebooks load one support package, which re-exports BayesianWork
 
 * **BayesianWorkflowCmdStanPlutoSupport** re-exports CmdStan.jl as well, so the Stan methods above are always there, and adds `sbc_run` (simulation-based calibration of a `StanModel`).
 * **BayesianWorkflowDHMCPlutoSupport**: `dhmc_sample`, `dhmc_summary`, `tree_summary`, `dhmc_quap`, `dhmc_laplace`, `advi`, `pathfinder`, `dhmc_sbc_run`, `Regression`, `OrderedVector`, and the DynamicHMC methods of `posterior_df`, `pointwise_loglik`, `draws_matrix` and `diagnostics`. With `using CmdStan` it adds `compare_with_stan`.
-* **BayesianWorkflowTuringPlutoSupport**: `turing_sample`, `turing_quap`, and the Turing methods of `posterior_df`, `pointwise_loglik` and `draws_matrix`. With `using CmdStan` it adds `compare_with_stan`. It still carries its own copies of the shared functions; it moves onto BayesianWorkflow.jl next.
+* **BayesianWorkflowTuringPlutoSupport**: `turing_sample`, `turing_quap`, and the Turing methods of `posterior_df`, `pointwise_loglik` and `draws_matrix`. With `using CmdStan` it adds `compare_with_stan`.
 
 ## Which project to use
 
