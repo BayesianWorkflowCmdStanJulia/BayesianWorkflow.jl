@@ -1,6 +1,7 @@
 # BayesianWorkflow.jl
 
 [![CI](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl)
 [![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/)
 
 ## Purpose
