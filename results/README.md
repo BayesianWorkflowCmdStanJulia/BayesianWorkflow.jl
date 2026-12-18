@@ -1,6 +1,6 @@
 # Results of the notebook runs
 
-The per-chapter comparison and timing columns of the documentation's Results page (`../docs/src/results.md`) come from these files. The notebooks of BayesianWorkflowDHMCPluto (`dhmc/`) and, later, BayesianWorkflowTuringPluto (`turing/`) are run with the Stan comparison on (`BWP_STAN=true`), on one Apple Silicon Mac with Julia 1.13 and CmdStan 2.40.
+The per-chapter comparison and timing columns of the documentation's Results page (`../docs/src/results.md`) come from these files. The notebooks of BayesianWorkflowDHMCPluto (`dhmc/`) and, later, BayesianWorkflowTuringPluto (`turing/`) are run with the Stan comparison on (`BWP_STAN=true`), on one Apple Silicon Mac with Julia 1.13 and CmdStan 2.40. CmdStan.jl is not a dependency of those projects, so it has to be in Julia's default environment for these runs.
 
 Per notebook (named by its number, e.g. `05.01`):
 
