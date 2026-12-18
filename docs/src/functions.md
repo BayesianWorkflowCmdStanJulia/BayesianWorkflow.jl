@@ -1,0 +1,153 @@
+```@meta
+CurrentModule = BayesianWorkflow
+```
+
+# Functions
+
+```@docs
+BayesianWorkflow
+```
+
+## Data and notebooks
+
+```@docs
+bw_datadir
+default_figure_resolution
+notebook_layout
+```
+
+## Generic functions
+
+The support packages and the CmdStan extension add methods to these.
+
+```@docs
+posterior_df
+fit_summary
+distr
+pointwise_loglik
+divergences
+divergent_draws
+diagnostics
+compare_with_stan
+stanc_warnings
+```
+
+## Summaries and intervals
+
+```@docs
+model_summary
+post_summary
+add_affine!
+hpdi
+spin
+link
+simulate
+sample(::DataFrame, ::Any)
+```
+
+## Convergence diagnostics
+
+As in the posterior R package, on an iterations × chains matrix. `ess_mean` is
+another name for `ess_basic`.
+
+```@docs
+draws_matrix
+draws_summary
+rhat
+rhat_basic
+rank_normalize
+ess_bulk
+ess_tail
+ess_basic
+ess_quantile
+mcse_mean
+mcse_quantile
+```
+
+## Model checking and comparison
+
+```@docs
+lppd
+loglik
+psisloo
+waic
+psis_weights
+importance_weights
+pk_qualify
+var2
+loo_pit
+pit_ecdf_band
+pit_discrete
+pav
+loo_compare
+stacking_weights
+```
+
+## Simulation-based calibration
+
+```@docs
+sbc_rank
+sbc_gamma
+sbc_gamma_threshold
+sbc_ecdf_band
+```
+
+## Comparing two posteriors
+
+```@docs
+compare_posteriors
+compare_transformed
+```
+
+## Stan-style log densities
+
+`logistic`, `logsumexp`, `log1pexp`, `logaddexp` and `log1mexp` are re-exported
+from [StatsFuns.jl](https://github.com/JuliaStats/StatsFuns.jl).
+
+```@docs
+binomial_logit_lpmf
+poisson_log_lpmf
+neg_binomial_2_log_lpmf
+bernoulli_logit_sum
+bernoulli_log_sum
+guessing_lpmf
+normal_lpdf_sum
+student_t_lpdf
+normal_interval_lpdf
+```
+
+## Transforms, quadrature and the HSGP basis
+
+```@docs
+sum_to_zero
+sum_to_zero_adjoint
+gauss_hermite
+gauss_legendre
+PHI
+PHI_periodic
+diagSPD_EQ
+```
+
+## Plots
+
+These need Makie.jl, e.g. `using CairoMakie`, which loads the Makie extension.
+
+```@docs
+trankplot
+plot_chains
+sbc_plot
+pit_ecdf!
+rootogram!
+reliability_diagram!
+powerscale_dens
+```
+
+## CmdStan.jl results
+
+With `using CmdStan`, the CmdStan extension adds methods for CmdStan.jl's
+`StanResult` and `QuapResult`.
+
+```@docs
+posterior_df(::Main.CmdStan.StanResult)
+distr(::Main.CmdStan.QuapResult)
+```

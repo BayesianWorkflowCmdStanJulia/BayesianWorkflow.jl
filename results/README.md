@@ -1,6 +1,6 @@
 # Results of the notebook runs
 
-The per-chapter comparison and timing columns in the README (`../README.md`) come from these files. The notebooks of BayesianWorkflowDHMCPluto (`dhmc/`) and, later, BayesianWorkflowTuringPluto (`turing/`) are run with the Stan comparison on (`BWP_STAN=true`), on one Apple Silicon Mac with Julia 1.13 and CmdStan 2.40.
+The per-chapter comparison and timing columns of the documentation's Results page (`../docs/src/results.md`) come from these files. The notebooks of BayesianWorkflowDHMCPluto (`dhmc/`) and, later, BayesianWorkflowTuringPluto (`turing/`) are run with the Stan comparison on (`BWP_STAN=true`), on one Apple Silicon Mac with Julia 1.13 and CmdStan 2.40.
 
 Per notebook (named by its number, e.g. `05.01`):
 
@@ -25,4 +25,4 @@ julia --project=$HOME/.julia/dev/BayesianWorkflowDHMCPluto collect.jl "<notebook
 
 `chapters.jl` prints the per-chapter table; run it with a project that has CSV.jl and DataFrames.jl, e.g. `julia --project=$HOME/.julia/dev/BayesianWorkflowDHMCPluto chapters.jl`.
 
-`fill_readme.sh` puts that table into `../README.md`; `BW_CHAPTERS=0,1,2` limits it to the chapters listed.
+`fill_readme.sh` puts that table into `../docs/src/results.md`; `BW_CHAPTERS=0,1,2` limits it to the chapters listed.

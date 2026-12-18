@@ -1,0 +1,27 @@
+using BayesianWorkflow, Documenter
+
+# Load the packages that activate BayesianWorkflow.jl's extensions, so the
+# docstrings of the extension methods are included as well.
+using CmdStan, CairoMakie
+
+makedocs(
+    sitename = "BayesianWorkflow.jl",
+    authors = "Rob Goedman and contributors.",
+    modules = [BayesianWorkflow; [Base.get_extension(BayesianWorkflow, e) for e in (:CmdStanExt, :MakieExt)]],
+    checkdocs = :exports,
+    repo = Remotes.GitHub("BayesianWorkflowCmdStanJulia", "BayesianWorkflow.jl"),
+    format = Documenter.HTML(prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
+    pages = [
+        "Home" => "index.md",
+        "Results per chapter" => "results.md",
+        "Open items per chapter" => "open_items.md",
+        "Functions" => "functions.md",
+        "References" => "references.md",
+    ],
+)
+
+deploydocs(
+    repo = "github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git",
+    devbranch = "main",
+    push_preview = true,
+)

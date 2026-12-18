@@ -1,5 +1,5 @@
 # julia --project=<project with CSV and DataFrames> chapters.jl
-# Prints the per-chapter table of the README from the files in dhmc/ and turing/.
+# Prints the per-chapter table of docs/src/results.md from the files in dhmc/ and turing/.
 using CSV, DataFrames, Printf
 S = @__DIR__
 nbs = [replace(f, ".jl" => "") for f in readdir(expanduser("~/.julia/dev/BayesianWorkflowCmdStanPluto/notebooks/BW")) if endswith(f, ".jl")]
