@@ -95,6 +95,43 @@ The datasets and shared functions can be used without the notebooks, e.g. for up
 
 or, to change the package itself, `] dev BayesianWorkflow`. To use it with a sampler, add that sampler's support package instead; it re-exports BayesianWorkflow.jl.
 
+The functions work on draws from any source. This example needs no sampler: it draws from the exact posterior of a linear regression, summarizes it, and compares two models with PSIS-LOO.
+
+```@example standalone
+using BayesianWorkflow
+Random.seed!(1)
+
+# Summer temperatures at Kilpisjärvi, Finland, 1952-2013
+df = CSV.read(bw_datadir("kilpisjarvi", "kilpisjarvi-summer-temp.csv"), DataFrame)
+y = df[:, "temp.summer"]
+decade = (df.year .- mean(df.year)) ./ 10
+
+# Exact posterior draws of a linear regression with flat priors
+function draws(X, y; S = 4000)
+    n, k = size(X)
+    b = X \ y
+    s2 = sum(abs2, y - X * b) / (n - k)
+    sigma = sqrt.(s2 * (n - k) ./ rand(Chisq(n - k), S))
+    beta = b .+ cholesky(Symmetric(inv(X'X))).L * randn(k, S) .* sigma'
+    log_lik = logpdf.(Normal.((X * beta)', sigma), y')     # draws × observations
+    (; beta, sigma, log_lik)
+end
+
+constant = draws(ones(length(y), 1), y)
+trend = draws([ones(length(y)) decade], y)
+nothing # hide
+```
+
+```@example standalone
+post = DataFrame(a = trend.beta[1, :], b = trend.beta[2, :], sigma = trend.sigma)
+model_summary(post, [:a, :b, :sigma])     # b: change in °C per decade
+```
+
+```@example standalone
+elpd(m) = psisloo(m.log_lik)[2]     # pointwise PSIS-LOO
+loo_compare(["constant" => elpd(constant), "trend" => elpd(trend)])
+```
+
 ## License
 
-The code in this package is released under the [MIT License](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/LICENSE.md). The data files in `data/` come from the book's repository and remain under the terms of their original sources.
+The code in this package is released under the [MIT License](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/LICENSE.md). It does not cover the datasets in `data/`, which remain under the terms of their original sources; [data/README.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/data/README.md) names the source of each.

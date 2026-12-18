@@ -42,6 +42,38 @@ The datasets and shared functions can be used without the notebooks, e.g. for up
 ] add BayesianWorkflow
 ```
 
+The functions work on draws from any source. This example needs no sampler: it draws from the exact posterior of a linear regression, summarizes it, and compares two models with PSIS-LOO:
+
+```julia
+using BayesianWorkflow
+Random.seed!(1)
+
+# Summer temperatures at Kilpisjärvi, Finland, 1952-2013
+df = CSV.read(bw_datadir("kilpisjarvi", "kilpisjarvi-summer-temp.csv"), DataFrame)
+y = df[:, "temp.summer"]
+decade = (df.year .- mean(df.year)) ./ 10
+
+# Exact posterior draws of a linear regression with flat priors
+function draws(X, y; S = 4000)
+    n, k = size(X)
+    b = X \ y
+    s2 = sum(abs2, y - X * b) / (n - k)
+    sigma = sqrt.(s2 * (n - k) ./ rand(Chisq(n - k), S))
+    beta = b .+ cholesky(Symmetric(inv(X'X))).L * randn(k, S) .* sigma'
+    log_lik = logpdf.(Normal.((X * beta)', sigma), y')     # draws × observations
+    (; beta, sigma, log_lik)
+end
+
+constant = draws(ones(length(y), 1), y)
+trend = draws([ones(length(y)) decade], y)
+
+post = DataFrame(a = trend.beta[1, :], b = trend.beta[2, :], sigma = trend.sigma)
+model_summary(post, [:a, :b, :sigma])     # b: change in °C per decade
+
+elpd(m) = psisloo(m.log_lik)[2]     # pointwise PSIS-LOO
+loo_compare(["constant" => elpd(constant), "trend" => elpd(trend)])
+```
+
 To use them with a sampler, add that sampler's support package instead; it re-exports BayesianWorkflow.jl.
 
 ## References
@@ -76,7 +108,7 @@ A good book to understand most of the Julia constructs used in the notebooks is:
 
 ## License
 
-The code in this package is released under the [MIT License](LICENSE.md). The data files in `data/` come from the book's repository and remain under the terms of their original sources.
+The code in this package is released under the [MIT License](LICENSE.md). It does not cover the datasets in `data/`, which remain under the terms of their original sources; [data/README.md](data/README.md) names the source of each.
 
 ## Acknowledgements
 

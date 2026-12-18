@@ -31,3 +31,10 @@ Read them with `CSV.read(bw_datadir("bioassay", "bioassay.csv"), DataFrame)`.
 * `student/student-merged-all.csv`: grades (G1-G3 in mathematics and Portuguese) and 26 predictors of 682 Portuguese secondary school students (Cortez and Silva 2008, UCI Student Performance data), merged as in ROS-Examples, from `variable_selection/data` of the book. Missing grades are "NA"; a grade of 0 means the exam was not taken.
 * `park/park.csv`, `park/park.txt`: 51,953 answers (1 = "Yes, this violates the rule") of 2409 respondents to 27 questions of the "No vehicles in the park" quiz (Turner 2024), with indicators for male- and white-sounding names in the question, and the 27 question texts, from `park_rule/data` of the book.
 * `planetary/q_obs.csv`: 40 simulated noisy positions (sd 0.01) of a planet with k = 1 (Chapter 30), simulated with `planetary_motion_sim.stan` of the book and seed 123. `planetary/fit1_default_init_*.csv`: draws (lp__, k, warmup included), per-chain posterior median predictions and run times of the simplified model fitted with 8 chains from Stan's default initial values (500 + 500 iterations, seed 123); some chains take more than 40 minutes, so the notebook reads these files (as the book's code saves this fit).
+
+## License
+
+The [MIT License](../LICENSE.md) of this package covers its code, not these datasets. The
+datasets remain under the terms of their original sources, which are named above. Where a
+license is given above (e.g. CC BY 4.0), it applies to that dataset; for the others, check
+the source before using the data elsewhere.
