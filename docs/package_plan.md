@@ -395,22 +395,18 @@ Each step leaves all three notebook projects running.
 * The README still says BayesianWorkflow.jl is not a package; that changes in
   step 6.
 
-## 7. Status, 16 December 2026
+## 7. Status, 19 December 2026
 
-* BayesianWorkflow.jl v0.1.0 (commit `7a52b11`) passed AutoMerge in General
-  ([#180691](https://github.com/JuliaRegistries/General/pull/180691)); it merges
-  after the 3-day waiting period, about 19 December.
+* BayesianWorkflow.jl v0.1.0 (commit `7a52b11`) is registered
+  ([#180691](https://github.com/JuliaRegistries/General/pull/180691)), tagged and
+  released.
 * CmdStan support v0.1.0 is registered (commit `15c2411`,
   [#180228](https://github.com/JuliaRegistries/General/pull/180228)). Its next
   version is therefore 0.2.0, not 0.3.0 (AutoMerge wants no skipped versions);
-  the branch `v0.3` was released as 0.2.0. TagBot cannot tag v0.1.0 with the
-  workflow token, because `15c2411` has other workflow files than `main`: tag it
-  by hand, or give TagBot a deploy key.
-* For the same reason, BayesianWorkflow.jl's workflow files should not change on
-  `main` until TagBot has tagged v0.1.0.
-* All three support packages pass CI and the lowest-versions (Downgrade) job on
-  `main`. They still find BayesianWorkflow.jl through `[sources]`: remove it, and
-  the extra checkout of BayesianWorkflow.jl in CI.yml and Downgrade.yml, before
-  registering each.
-* The notebook READMEs list BayesianWorkflow.jl among the repositories to clone
-  until the support packages drop `[sources]`.
+  the branch `v0.3` was released as 0.2.0.
+* The support packages take BayesianWorkflow.jl from the registry: their
+  `[sources]` entry and the extra checkout in CI.yml and Downgrade.yml are gone.
+  Their own registration (0.2.0) waits until the user says so.
+* The notebook projects still find their support package through `[sources]`,
+  until the support packages are registered.
+* All four packages have a documentation site, built by CI.

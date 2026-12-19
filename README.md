@@ -30,9 +30,11 @@ The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkf
 * [Open items per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
 * [Functions](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/functions/): the reference of BayesianWorkflow.jl's functions.
 
+The support packages have their own documentation, with an example and their functions: [CmdStan](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/), [DHMC](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowDHMCPlutoSupport.jl/dev/) and [Turing](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowTuringPlutoSupport.jl/dev/).
+
 ## Running the notebooks
 
-Each project is a Julia environment with chapter-by-chapter Pluto notebooks; the notebooks activate it at `~/.julia/dev/<project>`. Clone the project, its support package and BayesianWorkflow.jl into `~/.julia/dev`, then run `Pkg.instantiate()` in the project. The project finds its support package, and the support package finds BayesianWorkflow.jl, next to itself (through `[sources]`, until all packages are registered). The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) and each project's README show the commands.
+Each project is a Julia environment with chapter-by-chapter Pluto notebooks; the notebooks activate it at `~/.julia/dev/<project>`. Clone the project and its support package into `~/.julia/dev`, then run `Pkg.instantiate()` in the project. The project finds its support package next to itself (through `[sources]`, until the support packages are registered); BayesianWorkflow.jl comes from the registry. The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) and each project's README show the commands.
 
 ## Using BayesianWorkflow.jl on its own
 
