@@ -8,6 +8,7 @@ Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 BayesianWorkflow = {path = ".."}
 
 [compat]
+BayesianWorkflow = "0.1"
 CairoMakie = "0.14 - 0.15"
 CmdStan = "7"
 Documenter = "1"

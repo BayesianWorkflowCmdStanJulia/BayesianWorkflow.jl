@@ -63,15 +63,16 @@ So the organization has three layers: BayesianWorkflow.jl (datasets, shared func
 
 Each project is a Julia environment with chapter-by-chapter Pluto notebooks. The projects run on Julia 1.11 or later. The example uses the CmdStan project; for the others, replace `CmdStan` by `DHMC` or `Turing`.
 
-1. Clone the project and its support package into `~/.julia/dev` (the notebooks activate the environment at that path) and install the dependencies. The project finds its support package next to itself (through `[sources]`, until the support packages are registered), so use these folder names. BayesianWorkflow.jl comes from the registry.
+1. Clone the project into `~/.julia/dev` (the notebooks activate the environment at that path) and install its dependencies, which include BayesianWorkflow.jl and the support package, from the registry; you do not add them yourself.
 
    ```
    $ cd ~/.julia/dev
-   $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
    $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
    $ cd BayesianWorkflowCmdStanPluto
    $ julia --project=. -e 'using Pkg; Pkg.instantiate()'
    ```
+
+   Until the DHMC and Turing support packages are registered (expected in December 2026), those two projects find their support package next to themselves: clone it into `~/.julia/dev` as well, before the last command.
 
 2. Start Pluto from an environment that includes it, e.g. Julia's default environment (add it once with `julia -e 'using Pkg; Pkg.add("Pluto")'`):
 
@@ -82,7 +83,7 @@ Each project is a Julia environment with chapter-by-chapter Pluto notebooks. The
 
 3. Pluto opens in your browser. Type `./` in the `open a file` box and pick a notebook collection and a notebook.
 
-The CmdStan project also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder. Each project's README has more details.
+The CmdStan project also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder. Each project's README has more details, and [Testing the notebooks](@ref) describes the projects' test script.
 
 ## Using BayesianWorkflow.jl on its own
 

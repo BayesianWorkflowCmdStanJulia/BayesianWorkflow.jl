@@ -400,13 +400,18 @@ Each step leaves all three notebook projects running.
 * BayesianWorkflow.jl v0.1.0 (commit `7a52b11`) is registered
   ([#180691](https://github.com/JuliaRegistries/General/pull/180691)), tagged and
   released.
-* CmdStan support v0.1.0 is registered (commit `15c2411`,
-  [#180228](https://github.com/JuliaRegistries/General/pull/180228)). Its next
-  version is therefore 0.2.0, not 0.3.0 (AutoMerge wants no skipped versions);
-  the branch `v0.3` was released as 0.2.0.
-* The support packages take BayesianWorkflow.jl from the registry: their
-  `[sources]` entry and the extra checkout in CI.yml and Downgrade.yml are gone.
-  Their own registration (0.2.0) waits until the user says so.
-* The notebook projects still find their support package through `[sources]`,
-  until the support packages are registered.
+* CmdStan support v0.2.0 is registered
+  ([#181394](https://github.com/JuliaRegistries/General/pull/181394)), tagged and
+  released. (v0.1.0 was registered from commit `15c2411`, so the branch `v0.3` was
+  released as 0.2.0: AutoMerge wants no skipped versions.)
+* DHMC and Turing support v0.2.0 are submitted
+  ([#181346](https://github.com/JuliaRegistries/General/pull/181346),
+  [#181347](https://github.com/JuliaRegistries/General/pull/181347)); as new packages
+  they wait three days.
+* The support packages take BayesianWorkflow.jl from the registry, and the CmdStan
+  notebook project its support package. The DHMC and Turing projects use `[sources]`
+  until their support packages are registered.
 * All four packages have a documentation site, built by CI.
+* The seven repositories follow the
+  [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/)
+  of StatisticalRethinking.jl.

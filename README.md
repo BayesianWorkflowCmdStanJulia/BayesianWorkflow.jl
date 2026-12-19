@@ -28,13 +28,16 @@ The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkf
 
 * [Results per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/results/): the CmdStan notebooks against the book, and DynamicHMC against Stan, with run times;
 * [Open items per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
+* [Testing the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/testing/): the test script of the notebook projects and its `BWP_...` variables, with examples;
 * [Functions](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/functions/): the reference of BayesianWorkflow.jl's functions.
 
 The support packages have their own documentation, with an example and their functions: [CmdStan](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/), [DHMC](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowDHMCPlutoSupport.jl/dev/) and [Turing](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowTuringPlutoSupport.jl/dev/).
 
+The packages and notebook projects are put together as described in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/), for maintainers.
+
 ## Running the notebooks
 
-Each project is a Julia environment with chapter-by-chapter Pluto notebooks; the notebooks activate it at `~/.julia/dev/<project>`. Clone the project and its support package into `~/.julia/dev`, then run `Pkg.instantiate()` in the project. The project finds its support package next to itself (through `[sources]`, until the support packages are registered); BayesianWorkflow.jl comes from the registry. The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) and each project's README show the commands.
+Each project is a Julia environment with chapter-by-chapter Pluto notebooks; the notebooks activate it at `~/.julia/dev/<project>`. Clone the project into `~/.julia/dev`, then run `Pkg.instantiate()` in it: that installs BayesianWorkflow.jl and the support package from the registry; you do not add them yourself. Until the DHMC and Turing support packages are registered (expected in December 2026), clone the support package of those two projects as well, next to the project. The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/#Running-the-notebooks) and each project's README show the commands.
 
 ## Using BayesianWorkflow.jl on its own
 

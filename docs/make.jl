@@ -15,8 +15,10 @@ makedocs(
         "Home" => "index.md",
         "Results per chapter" => "results.md",
         "Open items per chapter" => "open_items.md",
-        "Functions" => "functions.md",
+        "Testing the notebooks" => "testing.md",
+        "Acknowledgements" => "acknowledgements.md",
         "References" => "references.md",
+        "Functions" => "functions.md",
     ],
 )
 
