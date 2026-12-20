@@ -1,0 +1,4 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+logistic_first,0.47788023948669434,0.835027791,0.069,0.604319084
+logistic_merged_intercept,0.09859585762023926,0.144630291,0.092,0.01142
+logistic_fixed_prior,0.12984490394592285,0.156271917,0.096,0.0109

@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+Poisson varying intercepts,54.30264592170715,13.261189542,45.996,0.442350541
+Negative binomial,2.9486072063446045,0.928653459,3.191,0.140376459

@@ -1,1 +1,1 @@
-notebook_s=37.6887365
+notebook_s=37.27507

@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+golf_logistic,1.4584319591522217,0.677854375,0.064,0.459858125
+golf_angle_binomial,0.6425633430480957,0.134777125,0.056,0.011639958

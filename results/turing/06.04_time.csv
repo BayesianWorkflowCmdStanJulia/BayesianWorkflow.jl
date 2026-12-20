@@ -1,0 +1,5 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+regression linear/balanced,2.427337169647217,0.943566083,1.705,0.632658083
+regression linear/unbalanced,1.1842961311340332,0.645598708,1.8770000000000002,0.011029625
+regression nonlinear/balanced,0.9878320693969727,0.601220666,1.713,0.01093325
+regression nonlinear/unbalanced,1.3102400302886963,0.639597333,1.976,0.010796791

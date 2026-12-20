@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+prior_sensitivity_0.5_0.5,6.091813087463379,2.274203708,6.318,0.449461083
+prior_sensitivity_1_1,8.27492618560791,2.336320792,8.438,0.011551916

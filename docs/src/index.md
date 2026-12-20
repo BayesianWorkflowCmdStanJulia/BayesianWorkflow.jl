@@ -16,7 +16,7 @@ BayesianWorkflow.jl is the shared base of these projects. It holds the book's da
 
 **BayesianWorkflowDHMCPluto** translates the Stan models of all 110 CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
 
-**BayesianWorkflowTuringPluto** (in progress) translates the same models into Turing.jl. So far it has chapters 1 to 5 and `00-Getting started.jl`, the linear regression of the first pass through the workflow; every model is compared with Stan.
+**BayesianWorkflowTuringPluto** translates the same models into Turing.jl: all 31 chapters and `00-Getting started.jl`, the linear regression of the first pass through the workflow. Every model is compared with Stan.
 
 Each project's `docs/Todo.md` lists the translation status of every CmdStan notebook.
 
@@ -28,7 +28,7 @@ How the CmdStan notebooks compare with the book, and the DynamicHMC and Turing t
 
 * To follow the book with the models it runs (the book's code uses Stan, directly or through `brms` and `rstanarm`), use the **CmdStan** project. It needs a CmdStan installation (≥ 2.40).
 * To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project.
-* To use a probabilistic programming language in Julia, use the **Turing** project (in progress: chapters 1 to 5 so far).
+* To use a probabilistic programming language in Julia, use the **Turing** project.
 
 ## The package
 

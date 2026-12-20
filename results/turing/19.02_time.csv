@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+santa_clara_hier_weak,20.813509702682495,4.392366166,12.39,0.439716417
+santa_clara_hier_strong,9.201932907104492,2.460003041,6.445,0.011308334
