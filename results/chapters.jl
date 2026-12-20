@@ -22,6 +22,43 @@ titles = Dict(0 => "A first pass through the workflow", 1 => "Bayesian theory an
   28 => "Variable selection: student grades", 29 => "No vehicles in the park", 30 => "Planetary motion",
   31 => "SBC in model development")
 
+# Main differences between the CmdStan notebooks and the book ("–": none apart from simulated data);
+# every item is in docs/Todo.md of BayesianWorkflowCmdStanPluto.
+book = Dict(
+  0 => "– (not in the book)",
+  1 => "the text's prior mean 48.8 used (the script has 45.8)",
+  2 => "no code or data in the book; simulated illustrations",
+  3 => "–",
+  4 => "simulated exam; flat-prior fits of two items fail",
+  5 => "Kilpisjärvi data to 2013; 8 schools interval for mu",
+  6 => "one simulated estimate (9.7 against 7.3)",
+  7 => "school vouchers MRP (no data), simulated example",
+  8 => "figures 8.1, 8.2, 8.12 (no data); POT test, `priorsense`",
+  9 => "figure 9.2 (no data); exact refits for moment matching; spline",
+  10 => "– (simulations added)",
+  11 => "R* and nested R-hat not implemented",
+  12 => "most section 12.3 data simulated",
+  13 => "no code in the book; illustrations",
+  14 => "R SBC example results simulated; 100 to 500 simulations",
+  15 => "no code in the book; illustrations",
+  16 => "simulated ratings; group scales differ",
+  17 => "book's narrow-prior results match only unfiltered data",
+  18 => "exact refits for moment matching; Bayes factor not done",
+  19 => "one interval with weak hyperpriors",
+  20 => "–",
+  21 => "– (a covariance fix in `dogs_5.stan`)",
+  22 => "–",
+  23 => "–",
+  24 => "exact refits for moment matching",
+  25 => "–",
+  26 => "wider interval for delta; chains started at the HMM means",
+  27 => "regularized horseshoe short run not usable",
+  28 => "data file for math; projection by own code",
+  29 => "MixedModels.jl for lme4; one fit differs",
+  30 => "– (within run-to-run variation)",
+  31 => "simulators in Julia; fewer draws for the ranks",
+)
+
 # Per chapter: (notebooks run, models compared, max |z|, sampler seconds, Stan chain seconds)
 function agg(p, col)
     d = Dict{Int,NTuple{5,Float64}}()
@@ -44,14 +81,14 @@ end
 D = agg("dhmc", :dhmc_s); T = agg("turing", :turing_s)
 cell(x) = x[1] == 0 ? "–" : x[2] == 0 ? "0, –" : @sprintf("%d, %.2f", x[2], x[3])
 ft(x, i) = x[2] == 0 ? "–" : x[i] >= 100 ? @sprintf("%.0f", x[i]) : @sprintf("%.1f", x[i])
-println("| Chapter | DHMC vs Stan: models, max \\|z\\| | Turing vs Stan: models, max \\|z\\| | DHMC (s) | Turing (s) | Stan chains (s) |")
-println("|:--|:-:|:-:|--:|--:|--:|")
+println("| Chapter | Book vs CmdStan: main differences | DHMC vs Stan: models, max \\|z\\| | Turing vs Stan: models, max \\|z\\| | DHMC (s) | Turing (s) | Stan chains (s) |")
+println("|:--|:--|:-:|:-:|--:|--:|--:|")
 tot = zeros(5)
 for c in sort(collect(keys(D)))
     d = D[c]; t = T[c]
-    name = c == 0 ? titles[0] : "$c. $(titles[c])"
+    name = "$c. $(titles[c])"
     stan = d[2] > 0 ? ft(d, 5) : ft(t, 5)
-    println("| $name | $(cell(d)) | $(cell(t)) | $(ft(d, 4)) | $(ft(t, 4)) | $stan |")
+    println("| $name | $(book[c]) | $(cell(d)) | $(cell(t)) | $(ft(d, 4)) | $(ft(t, 4)) | $stan |")
     tot .+= [d[2], t[2], d[4], t[4], d[2] > 0 ? d[5] : t[5]]
 end
-@printf("| **Total** | %d | %d | %.0f | %.0f | %.0f |\n", tot...)
+@printf("| **Total** | | %d | %d | %.0f | %.0f | %.0f |\n", tot...)

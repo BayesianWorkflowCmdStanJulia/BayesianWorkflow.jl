@@ -26,7 +26,7 @@ BayesianWorkflow.jl is their shared base: the book's datasets (`bw_datadir`) and
 
 The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/) describes the projects, the package and the support packages in more detail, and has:
 
-* [Results per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/results/): the CmdStan notebooks against the book, and DynamicHMC against Stan, with run times;
+* [Results per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/results/): the CmdStan notebooks against the book, and DynamicHMC and Turing against Stan, with run times;
 * [Open items per chapter](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
 * [Testing the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/testing/): the test script of the notebook projects and its `BWP_...` variables, with examples;
 * [Functions](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/functions/): the reference of BayesianWorkflow.jl's functions.
