@@ -81,6 +81,20 @@ loo_compare(["constant" => elpd(constant), "trend" => elpd(trend)])
 
 To use them with a sampler, add that sampler's support package instead; it re-exports BayesianWorkflow.jl.
 
+## License
+
+The code in this package is released under the [MIT License](LICENSE.md). It does not cover the datasets in `data/`, which remain under the terms of their original sources; [data/README.md](data/README.md) names the source of each.
+
+## Acknowledgements
+
+Of course, without the book by Andrew Gelman, Aki Vehtari, Richard McElreath and their co-authors, and its code and data in the book's repository, these projects would not have been possible.
+
+The projects follow the structure of the [StatisticalRethinkingJulia](https://github.com/StatisticalRethinkingJulia) and [RegressionAndOtherStoriesJulia](https://github.com/RegressionAndOtherStoriesJulia) projects.
+
+## Questions and issues
+
+Questions and contributions are very welcome, as are feature requests and suggestions. Please open an [issue](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/issues) if you encounter any problems or have a question.
+
 ## References
 
 Of course these projects are focused on:
@@ -110,17 +124,3 @@ There is no shortage of other good books on Bayesian statistics. A few of my fav
 A good book to understand most of the Julia constructs used in the notebooks is:
 
 10. [Bogumił Kamiński: Julia for Data Analysis](https://www.manning.com/books/julia-for-data-analysis).
-
-## License
-
-The code in this package is released under the [MIT License](LICENSE.md). It does not cover the datasets in `data/`, which remain under the terms of their original sources; [data/README.md](data/README.md) names the source of each.
-
-## Acknowledgements
-
-Of course, without the book by Andrew Gelman, Aki Vehtari, Richard McElreath and their co-authors, and its code and data in the book's repository, these projects would not have been possible.
-
-The projects follow the structure of the [StatisticalRethinkingJulia](https://github.com/StatisticalRethinkingJulia) and [RegressionAndOtherStoriesJulia](https://github.com/RegressionAndOtherStoriesJulia) projects.
-
-## Questions and issues
-
-Questions and contributions are very welcome, as are feature requests and suggestions. Please open an [issue](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/issues) if you encounter any problems or have a question.
