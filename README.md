@@ -33,7 +33,7 @@ The [documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkf
 
 The support packages have their own documentation, with an example and their functions: [CmdStan](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/), [DHMC](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowDHMCPlutoSupport.jl/dev/) and [Turing](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowTuringPlutoSupport.jl/dev/).
 
-The packages and notebook projects are put together as described in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/), for maintainers.
+How the packages and notebook projects of a book are put together is described, for maintainers, in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl. [Suite notes](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/suite_notes/) gives the BW names for them, and the places where BW deliberately differs.
 
 ## Running the notebooks
 

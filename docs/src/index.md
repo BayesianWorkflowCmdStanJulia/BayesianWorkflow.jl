@@ -83,7 +83,7 @@ Each project is a Julia environment with chapter-by-chapter Pluto notebooks. The
 
 3. Pluto opens in your browser. Type `./` in the `open a file` box and pick a notebook collection and a notebook.
 
-The CmdStan project also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder. Each project's README has more details, and [Testing the notebooks](@ref) describes the projects' test script.
+The CmdStan project also needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder. Each project's README has more details, and [Testing the notebooks](@ref) describes the projects' test script. For maintainers, [Suite notes](@ref) relates the BW repositories to the guidelines shared by the three book suites.
 
 ## Using BayesianWorkflow.jl on its own
 
