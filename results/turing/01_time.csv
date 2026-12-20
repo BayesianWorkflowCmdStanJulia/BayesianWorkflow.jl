@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+sexratio_linear_0,1.3138408660888672,0.548004333,0.068,0.560224708
+sexratio_linear_prior,0.5192992687225342,0.139632125,0.053,0.014469084

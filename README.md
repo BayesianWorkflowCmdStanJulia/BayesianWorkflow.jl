@@ -20,7 +20,7 @@ BayesianWorkflow.jl is their shared base: the book's datasets (`bw_datadir`) and
 
 * To follow the book with the models it runs, use the **CmdStan** project: 110 notebooks covering all 31 chapters. It needs a CmdStan installation (≥ 2.40).
 * To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project: the same 110 notebooks.
-* To use a probabilistic programming language in Julia, use the **Turing** project (in progress: one notebook so far).
+* To use a probabilistic programming language in Julia, use the **Turing** project (in progress: chapters 1 to 5 so far).
 
 ## Documentation
 

@@ -52,12 +52,12 @@ How the translated notebooks compare with the book, and where they deviate, is i
 <!-- chapters.jl table: start -->
 | Chapter | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan chains (s) |
 |:--|:-:|:-:|--:|--:|--:|
-| A first pass through the workflow | 1, 0.02 | – | 0.1 | – | 0.4 |
-| 1. Bayesian theory and Bayesian practice | 2, 0.10 | – | 0.1 | – | 0.1 |
-| 2. Statistical modeling and workflow | 5, 0.07 | – | 1.0 | – | 3.1 |
-| 3. Computational tools | 4, 0.04 | – | 0.1 | – | 0.2 |
-| 4. Introduction to workflow | 14, 0.56 | – | 72.7 | – | 115 |
-| 5. Building and checking models | 27, 0.07 | – | 4.4 | – | 7.2 |
+| A first pass through the workflow | 1, 0.02 | 1, 0.02 | 0.1 | 1.6 | 0.4 |
+| 1. Bayesian theory and Bayesian practice | 2, 0.10 | 2, 0.06 | 0.1 | 1.8 | 0.1 |
+| 2. Statistical modeling and workflow | 5, 0.07 | 5, 0.04 | 1.0 | 4.4 | 3.1 |
+| 3. Computational tools | 4, 0.04 | 4, 0.05 | 0.1 | 3.0 | 0.2 |
+| 4. Introduction to workflow | 14, 0.56 | 14, 4.20 | 72.7 | 87.0 | 115 |
+| 5. Building and checking models | 27, 0.07 | 27, 0.09 | 4.4 | 19.9 | 7.2 |
 | 6. Using simulation | 15, 0.09 | – | 17.7 | – | 20.2 |
 | 7. Prediction, generalization, and causal inference | 12, 0.08 | – | 284 | – | 56.1 |
 | 8. Visualizing and checking fitted models | 21, 0.23 | – | 136 | – | 45.0 |
@@ -84,6 +84,22 @@ How the translated notebooks compare with the book, and where they deviate, is i
 | 29. No vehicles in the park | 4, 0.26 | – | 497 | – | 3052 |
 | 30. Planetary motion | 2, 0.04 | – | 17.4 | – | 416 |
 | 31. SBC in model development | 7, 0.22 | – | 1.6 | – | 4.4 |
-| **Total** | 415 | 0 | 6286 | 0 | 22462 |
+| **Total** | 415 | 53 | 6286 | 118 | 22462 |
 <!-- chapters.jl table: end -->
 
+All translated notebooks ran without an error with the Stan comparison on (`BWP_STAN=true`). The models with |z| above 0.1 are mostly those with a posterior that no sampler explores well, often on purpose, and short runs.
+
+**Turing** (chapters 1 to 5; the models above 0.1 are all in chapter 4):
+
+* The item-response model on the simulated exams (|z| 4.20, 1.20, 0.55 and 0.21): its posterior has a second mode, in which an item discriminates negatively, and in which mode a chain ends up depends on its warmup. Both Turing and Stan have chains in either mode; chains in the same mode agree. On the real exam |z| is 0.10.
+* The deliberately broken model with nearly flat priors (0.27), whose chains do not mix, and one element of the Cholesky factor of the bivariate model (0.13), Monte Carlo error.
+
+**DynamicHMC**:
+
+* **4** the item-response model on the simulated exams (up to 0.56), as above, and on the real exam (0.19).
+* **8** the binomial model of 08.03 (0.23), with effective sample sizes of about 100 in both samplers.
+* **12** models chosen to fail: a Poisson regression whose chains get stuck at distant initial values (296), an improper posterior, separated modes, funnels, and the sums of exponentials and measurement-error models of the exercises (up to 1.13).
+* **13** the centered hierarchical models (0.53, 0.25), funnels as well.
+* **27** the birthdays models: short runs with few effective draws in both samplers, and horseshoe scales with very heavy tails (79.78).
+* **29** short runs of models the book shows to mix badly (0.26), and **31** the bimodal first version of the mixture model (0.22).
+* Just above the line: chapters 18 (0.14), 19 (0.12) and 28 (0.11).
