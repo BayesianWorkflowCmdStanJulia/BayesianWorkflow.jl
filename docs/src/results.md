@@ -6,7 +6,6 @@ How the three projects compare, chapter by chapter:
 * **DHMC vs Stan** and **Turing vs Stan**: the number of models compared and the largest |z| over all their parameters, where z = (mean − mean_Stan) / sd_Stan. A translation counts as done when |z| stays below about 0.1.
 * **Time**: elapsed seconds of the DynamicHMC and Turing runs (4 chains one after another, including Julia's compilation of each model's first run) and Stan's own time for its 4 chains, summed over the chapter's models.
 
-<!-- chapters.jl table: start -->
 | Chapter | Book vs CmdStan: main differences | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan chains (s) |
 |:--|:--|:-:|:-:|--:|--:|--:|
 | 0. A first pass through the workflow | – (not in the book) | 1, 0.02 | 1, 0.02 | 0.1 | 1.5 | 0.4 |
@@ -42,7 +41,6 @@ How the three projects compare, chapter by chapter:
 | 30. Planetary motion | – (within run-to-run variation) | 2, 0.04 | 2, 0.06 | 17.4 | 28.3 | 416 |
 | 31. SBC in model development | simulators in Julia; fewer draws for the ranks | 7, 0.22 | 7, 0.31 | 1.6 | 9.5 | 4.4 |
 | **Total** | | 415 | 415 | 6286 | 10469 | 22462 |
-<!-- chapters.jl table: end -->
 
 All 110 notebooks of each project ran without an error, with the Stan comparison on (`BWP_STAN=true`). Of the 415 models, |z| stays below 0.1 for all parameters of 361 models with DynamicHMC and of 364 with Turing. The others are mostly the models the book uses to show sampling going wrong, and short runs:
 
