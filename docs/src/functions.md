@@ -47,7 +47,8 @@ sample(::DataFrame, ::Any)
 
 ## Convergence diagnostics
 
-As in the posterior R package, on an iterations × chains matrix. `ess_mean` is
+As in the posterior R package, on an iterations × chains matrix
+(`rstar` takes several variables at once). `ess_mean` is
 another name for `ess_basic`.
 
 ```@docs
@@ -55,6 +56,8 @@ draws_matrix
 draws_summary
 rhat
 rhat_basic
+rhat_nested
+rstar
 rank_normalize
 ess_bulk
 ess_tail
