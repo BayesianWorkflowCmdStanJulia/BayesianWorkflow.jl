@@ -24,7 +24,6 @@ The organization's name ends in `CmdStanJulia`, where SR and ROS end in `Julia`.
 * **Not all results come from a posterior.** Some notebooks also compare approximations (Laplace, Pathfinder, ADVI) or run simulation-based calibration with hundreds of fits. Their DHMC and Turing versions compare each posterior they sample with Stan's, and report the approximations and the SBC results in the text, next to CmdStan's.
 * **Slow notebooks.** The DHMC and Turing projects list their slowest notebooks, those that take more than about 12 minutes with the Stan comparisons, in `test/slow_notebooks.txt`. An extra variable, `BWP_SLOW`, decides whether a run includes them; the weekly run does, and a run started by hand does when its `slow` box is checked.
 * **Downgrade workflow.** All four packages also have `Downgrade.yml`, which tests them with the lowest versions their compat entries allow.
-* **Registration in progress.** Until the DHMC and Turing support packages are registered, their notebook projects find the support package in a folder next to them (a `[sources]` entry in `Project.toml`), and their Notebooks workflow clones it. Both go when the packages are in the registry.
 
 ## Changing this page
 

@@ -1,6 +1,6 @@
 name = "BayesianWorkflow"
 uuid = "bd9a4cb3-149d-48ee-ab9f-57a73e94e161"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
