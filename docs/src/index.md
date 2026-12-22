@@ -36,7 +36,7 @@ BayesianWorkflow.jl re-exports CSV.jl, DataFrames.jl, Distributions.jl, StatsBas
 
 * **Data**: the datasets of the book's repository that the notebooks use, in `data/` (`bw_datadir("golf", "golf_data.txt")`; [data/README.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/data/README.md) lists them).
 * **Summaries**: `model_summary`, `post_summary`, `hpdi`, `link`, `simulate`, `add_affine!`, `spin` (shortest posterior interval).
-* **Convergence diagnostics** as in the posterior R package, on an iterations × chains matrix (`draws_matrix`): rank-normalized `rhat`, `ess_bulk`, `ess_tail`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
+* **Convergence diagnostics** as in the posterior R package, on an iterations × chains matrix (`draws_matrix`): rank-normalized `rhat`, nested R-hat (`rhat_nested`), R* (`rstar`, for several variables at once), `ess_bulk`, `ess_tail`, `ess_mean`, `ess_quantile`, `mcse_mean`, `mcse_quantile`, `draws_summary`.
 * **Model checking and comparison**: `lppd`, `psisloo`, `waic`, `importance_weights`, `loo_pit`, `pit_ecdf_band`, `pit_discrete`, `pav`, `loo_compare`, `stacking_weights`, `loglik`.
 * **Simulation-based calibration**: `sbc_rank`, `sbc_gamma`, `sbc_gamma_threshold`, `sbc_ecdf_band`.
 * **Comparing two posteriors**: `compare_posteriors`, `compare_transformed`.
@@ -71,8 +71,6 @@ Each project is a Julia environment with chapter-by-chapter Pluto notebooks. The
    $ cd BayesianWorkflowCmdStanPluto
    $ julia --project=. -e 'using Pkg; Pkg.instantiate()'
    ```
-
-   Until the DHMC and Turing support packages are registered (expected in December 2026), those two projects find their support package next to themselves: clone it into `~/.julia/dev` as well, before the last command.
 
 2. Start Pluto from an environment that includes it, e.g. Julia's default environment (add it once with `julia -e 'using Pkg; Pkg.add("Pluto")'`):
 
