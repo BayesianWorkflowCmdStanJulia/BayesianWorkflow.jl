@@ -19,7 +19,7 @@ How the three projects compare, chapter by chapter:
 | 8. Visualizing and checking fitted models | figures 8.1, 8.2, 8.12 (no data); POT test, `priorsense` | 21, 0.23 | 21, 0.09 | 136 | 117 | 45.0 |
 | 9. Comparing and improving models | figure 9.2 (no data); exact refits for moment matching; spline | 32, 0.10 | 32, 0.10 | 383 | 379 | 165 |
 | 10. Statistical inference and scientific inference | – (simulations added) | 2, 0.10 | 2, 0.06 | 0.1 | 1.8 | 0.1 |
-| 11. Fitting statistical models | R* and nested R-hat not implemented | 10, 0.08 | 10, 0.14 | 251 | 529 | 407 |
+| 11. Fitting statistical models | R* with own boosted trees | 10, 0.08 | 10, 0.14 | 251 | 529 | 407 |
 | 12. Diagnosing and fixing problems with fitting | most section 12.3 data simulated | 73, 296.01 | 73, 57.02 | 599 | 1226 | 2896 |
 | 13. Approximate algorithms and approximate models | no code in the book; illustrations | 19, 0.53 | 19, 0.70 | 336 | 310 | 446 |
 | 14. Simulation-based calibration checking | R SBC example results simulated; 100 to 500 simulations | 8, 0.09 | 8, 0.12 | 6.6 | 17.1 | 24.0 |
