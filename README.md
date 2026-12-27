@@ -6,7 +6,9 @@
 
 ## Purpose
 
-*Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow). The BayesianWorkflowCmdStanJulia organization offers three Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
+*Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow).
+
+The BayesianWorkflowCmdStanJulia organization offers three Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
 BayesianWorkflow.jl is their shared base: the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled (summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration, the plots). Each project's support package re-exports it and adds only the code for its own sampler.
 
