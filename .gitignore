@@ -3,3 +3,6 @@ results/*/*.log
 results/*/progress.txt
 Manifest.toml
 /docs/build
+
+# Logs of the timing runs
+results/timings/*/*.log
