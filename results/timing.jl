@@ -208,6 +208,13 @@ else
         remember((typeof(grad), typeof(t)), rng, () -> sample(0; QUICK...), sample)
     end
 
+    # A sampling function that the notebook itself defines (see `wrap_samplers`). With one chain
+    # for each call every chain finds its own initial metric, which the notebook does once
+    function own_sample(f, model; nchains = 4, rng = Random.default_rng(), kwargs...)
+        sample(seed; kw...) = run_chains((c, rng) -> f(model; kwargs..., kw..., nchains = 1, rng), nchains, seed)
+        remember((typeof(f), typeof(model)), rng, () -> sample(0; QUICK...), sample)
+    end
+
     dhmc_sbc_run(model, t, generate, S; kwargs...) =
         Support.dhmc_sbc_run(model, t, generate, min(S, 10); kwargs...)
 
@@ -377,7 +384,17 @@ function run_comparison(body)
         end
     end
 end
+# `park_sample` of the DHMC notebooks 29.02 and 29.03 calls DynamicHMC directly: keep it under
+# another name, and let `own_sample` call that
+defines_sampler(ex) = ex isa Expr && ex.head === :function && ex.args[1] isa Expr &&
+    ex.args[1].head === :call && ex.args[1].args[1] === :park_sample
+wrap_samplers(ex) = defines_sampler(ex) ?
+    Expr(:block, Expr(:function, Expr(:call, :park_sample_notebook, ex.args[1].args[2:end]...), ex.args[2]),
+        :(park_sample(m; kwargs...) = Timing.own_sample(park_sample_notebook, m; kwargs...))) :
+    ex isa Expr && ex.head in (:block, :toplevel) ? Expr(ex.head, map(wrap_samplers, ex.args)...) : ex
+
 function prepare(ex)
+    SAMPLER == "turing" || (ex = wrap_samplers(ex))
     body = comparison_body(ex)
     body === nothing ? REPL.softscope(strip_activate(ex)) :
         :(Timing.run_comparison($(QuoteNode(strip_activate(body)))))
