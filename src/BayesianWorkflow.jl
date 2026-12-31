@@ -16,14 +16,19 @@ BayesianWorkflowTuringPluto): the datasets of the book used by the notebooks
 * Stan's log densities written in Julia (`binomial_logit_lpmf`,
   `student_t_lpdf`, …), transforms and quadrature (`sum_to_zero`,
   `gauss_hermite`, the HSGP basis `PHI`), and `compare_posteriors`.
-* The generic functions the support packages add methods to (`posterior_df`,
-  `distr`, `pointwise_loglik`, `diagnostics`, `compare_with_stan`, …).
+* The functions that every sampler has methods for (`posterior_df`, `distr`,
+  `pointwise_loglik`, `diagnostics`, `compare_with_stan`, …).
 
-Package extensions: reading CmdStan.jl results (`posterior_df`, `fit_summary`,
-`draws_matrix`, `stanc_warnings`, …) needs `using CmdStan`; the plots
-(`trankplot`, `sbc_plot`, `pit_ecdf!`, …) need Makie or CairoMakie.
+The code for each sampler and the plots live in package extensions, which load with these
+packages:
 
-The support packages re-export this package and add their sampler.
+* `using CmdStan`: `posterior_df`, `fit_summary`, `draws_matrix` and more for CmdStan.jl
+  results, `stanc_warnings`, `sbc_run`, `compare_with_stan`, `cmdstan_info`;
+* `using DynamicHMC`: `dhmc_sample`, `dhmc_quap`, `advi`, `pathfinder`, `dhmc_sbc_run` and
+  the functions for their results;
+* `using Turing; using MCMCChains: Chains`: `turing_sample`, `turing_quap`, `turing_sbc_run` and the
+  functions for their results;
+* `using Makie` or `using CairoMakie`: the plots (`trankplot`, `sbc_plot`, `pit_ecdf!`, …).
 """
 module BayesianWorkflow
 
@@ -34,6 +39,7 @@ using Reexport
 @reexport using NamedArrays, KernelDensity, LaTeXStrings
 
 using PSIS: PSIS
+using MCMCDiagnosticTools: ess_rhat
 using StatsFuns: logistic, logsumexp, log1pexp, logaddexp, log1mexp
 using SpecialFunctions: loggamma, logabsbinomial
 using CategoricalArrays: CategoricalArrays
@@ -56,7 +62,7 @@ df = CSV.read(bw_datadir("bioassay", "bioassay.csv"), DataFrame)
 """
 bw_datadir(parts...) = normpath(joinpath(@__DIR__, "..", "data", parts...))
 
-# Generic functions the support packages and the extensions add methods to
+# Generic functions the sampler extensions add methods to
 include("interface.jl")
 
 # General helpers
@@ -87,6 +93,16 @@ include("lpdf/lpmf.jl")
 include("transforms/transforms.jl")
 include("transforms/hsgp.jl")
 
+# Functions of the sampler extensions: stubs, and what needs no sampler package
+include("samplers/draws.jl")
+include("samplers/dhmc.jl")
+include("samplers/approximations.jl")
+include("samplers/turing.jl")
+include("samplers/quap.jl")
+include("samplers/regression.jl")
+include("samplers/stan.jl")
+include("samplers/sbc.jl")
+
 # Shared notebook code
 include("notebook/layout.jl")
 
@@ -98,7 +114,7 @@ include("utilities/rank_vector.jl")
 include("plotting/stubs.jl")
 
 function __init__()
-    Base.Experimental.register_error_hint(cmdstan_error_hint, MethodError)
+    Base.Experimental.register_error_hint(extension_error_hint, MethodError)
 end
 
 export
@@ -120,7 +136,6 @@ export
     notebook_layout,
     compare_posteriors,
     compare_transformed,
-    compare_with_stan,
     binomial_logit_lpmf,
     poisson_log_lpmf,
     neg_binomial_2_log_lpmf,

@@ -1,5 +1,7 @@
 # Plan: BayesianWorkflow.jl as the shared package, and the three support packages
 
+> **Superseded by version 0.2.0:** the code of the three support packages is now in BayesianWorkflow.jl, as package extensions. This plan describes the design of version 0.1.
+
 Status: 15 December 2026. Decisions D1–D6 taken as recommended (section 5).
 Step 1 (BayesianWorkflow.jl v0.1.0, branch `pkg`) is done; the other steps are
 open. This plan follows `docs/v6_plan.md` of StatisticalRethinking.jl, which

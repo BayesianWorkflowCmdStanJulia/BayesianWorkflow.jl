@@ -1,12 +1,13 @@
 module CmdStanExt
 
 # The parts of BayesianWorkflow that need CmdStan.jl, loaded with `using CmdStan`:
-# reading CmdStan.jl results. `compare_with_stan` is in the CmdStan extensions of
-# the DynamicHMC and Turing support packages.
+# reading CmdStan.jl results, comparing a DynamicHMC or Turing translation with Stan
+# (`compare_with_stan`) and simulation-based calibration checking (`sbc_run`).
 
 using BayesianWorkflow
 import BayesianWorkflow: posterior_df, fit_summary, distr, loglik,
-    stanc_warnings, draws_matrix, incomplete_chains
+    stanc_warnings, draws_matrix, incomplete_chains, compare_with_stan, cmdstan_info, sbc_run
+using BayesianWorkflow: draws_sampler, sbc_rows
 using BayesianWorkflow.DataFrames
 using BayesianWorkflow.Distributions: Normal, MvNormal
 using CmdStan
@@ -124,6 +125,70 @@ end
 # Pointwise log likelihood of a fit, from its `log_lik` columns (see `loglik`)
 loglik(fit::Union{StanResult, QuapResult}) = Matrix(select(posterior_df(fit), r"^log_lik"))
 
+# Run the Stan version of a model next to its DynamicHMC or Turing translation
+function compare_with_stan(name::AbstractString, prog::AbstractString, data, post::DataFrame; kwargs...)
+    stan_name = replace(name, r"[^A-Za-z0-9_]" => "_") * "s"
+    compile_s = @elapsed sm = StanModel(stan_name, prog)
+    compare_with_stan(name, sm, data, post; compile_s, kwargs...)
+end
 
+function compare_with_stan(name::AbstractString, sm::StanModel, data, post::DataFrame;
+        sampler = nothing, method = Sample(), params = Symbol.(names(post)), compile_s = 0.0,
+        kwargs...)
+    label = isnothing(sampler) ? draws_sampler(post) : string(sampler)
+    label in ("dhmc", "turing") ||
+        throw(ArgumentError("`sampler` must be \"dhmc\" or \"turing\", not \"$label\""))
+    elapsed = label == "dhmc" ? dhmc_elapsed(post) : turing_elapsed(post)
+    stan_s = @elapsed fit = stan(sm, method; data, kwargs...)
+    comparison = insertcols!(compare_posteriors(post, posterior_df(fit), params;
+        labels = (label, "stan")), 1, :model => name)
+    chains_s = sum(t -> get(t, "Total", get(t, "Warm-up", 0.0) + get(t, "Sampling", 0.0)),
+        stan_metadata(fit).timing; init = 0.0)
+    timing = (; :model => String(name), Symbol(label, "_s") => elapsed, :stan_s => stan_s,
+        :stan_chains_s => chains_s, :stan_compile_s => compile_s)
+    (; comparison, timing, fit, model = sm, dropped_chains = incomplete_chains(fit))
+end
+
+function cmdstan_info()
+    home = try cmdstan_home() catch; nothing end
+    (bayesianworkflow = pkgversion(BayesianWorkflow),
+     cmdstan_jl = pkgversion(CmdStan),
+     cmdstan_home = home,
+     cmdstan_version = isnothing(home) ? nothing : cmdstan_version(home))
+end
+
+# Simulation-based calibration checking (see `sbc_run`)
+function sbc_run(model::StanModel, generate, S::Integer; vars, M::Integer=100, sampler=Sample(),
+        seed::Integer=1, ntasks::Integer=1, cleanup::Bool=true, kwargs...)
+    rng = Random.Xoshiro(seed)
+    sims = [generate(rng) for _ in 1:S]
+    results = asyncmap(1:S; ntasks) do s
+        truth, data = sims[s]
+        fit = stan(model, sampler; data, seed=seed + s, throw_on_error=false, kwargs...)
+        df = try
+            DataFrame(fit)
+        catch
+            DataFrame()
+        end
+        cleanup && _remove_run_files(fit)
+        nrow(df) == 0 && return NamedTuple[]
+        div = hasproperty(df, :divergent__) ? sum(df.divergent__) : 0
+        chains = hasproperty(df, :chain) ? sort(unique(df.chain)) : [1]
+        chain_matrix(v) = hasproperty(df, :chain) ?
+            reduce(hcat, [Float64.(df[df.chain .== c, string(v)]) for c in chains]) :
+            reshape(Float64.(df[!, string(v)]), :, 1)
+        mr = maximum(v -> rhat(chain_matrix(v)), vars)
+        sbc_rows(s, truth, df, vars; M, seed, divergent = div, max_rhat = mr)
+    end
+    DataFrame(reduce(vcat, results; init=NamedTuple[]))
+end
+
+# Delete the files a finished run left in the model's directory.
+function _remove_run_files(fit)
+    hasproperty(fit, :output_files) || return
+    files = String[fit.output_files; fit.log_files; fit.init_files; fit.diagnostic_files; fit.profile_files]
+    fit.data_file === nothing || push!(files, fit.data_file)
+    foreach(f -> rm(f; force=true), files)
+end
 
 end # module

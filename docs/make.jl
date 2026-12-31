@@ -2,17 +2,19 @@ using BayesianWorkflow, Documenter
 
 # Load the packages that activate BayesianWorkflow.jl's extensions, so the
 # docstrings of the extension methods are included as well.
-using CmdStan, CairoMakie
+using CmdStan, DynamicHMC, Turing, CairoMakie
+using MCMCChains: Chains
 
 makedocs(
     sitename = "BayesianWorkflow.jl",
     authors = "Rob Goedman and contributors.",
-    modules = [BayesianWorkflow; [Base.get_extension(BayesianWorkflow, e) for e in (:CmdStanExt, :MakieExt)]],
+    modules = [BayesianWorkflow; [Base.get_extension(BayesianWorkflow, e) for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
     checkdocs = :exports,
     repo = Remotes.GitHub("BayesianWorkflowCmdStanJulia", "BayesianWorkflow.jl"),
     format = Documenter.HTML(prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
     pages = [
         "Home" => "index.md",
+        "Using a sampler" => "samplers.md",
         "Results per chapter" => "results.md",
         "Open items per chapter" => "open_items.md",
         "Testing the notebooks" => "testing.md",

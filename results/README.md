@@ -10,7 +10,7 @@ Per notebook (named by its number, e.g. `05.01`):
 
 Notebooks without models have only `_nb.txt`. The comparison of the results with the book is in each project's `docs/Todo.md`.
 
-To run them again, with the projects and their support packages cloned in `~/.julia/dev`:
+To run them again, with the projects cloned in `~/.julia/dev`:
 
 ```
 ./runall.sh ~/.julia/dev/BayesianWorkflowDHMCPluto dhmc
