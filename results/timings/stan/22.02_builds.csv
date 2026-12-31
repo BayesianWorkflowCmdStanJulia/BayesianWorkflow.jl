@@ -1,0 +1,8 @@
+notebook,model,build_s
+22.02,censored_sim2,4.34
+22.02,censored_real,4.34
+22.02,imputation_sim2,3.76
+22.02,imputation2_sim2,3.38
+22.02,imputation2_real,3.38
+22.02,poisson_sim2,3.29
+22.02,poisson_real,3.29

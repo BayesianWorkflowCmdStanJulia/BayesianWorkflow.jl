@@ -1,0 +1,5 @@
+notebook,model,build_s
+18.02,fit_normal,5.21
+18.02,fit_binomial,5.21
+18.02,fit_betabinomial,5.21
+18.02,fit_betabinomial2,5.21

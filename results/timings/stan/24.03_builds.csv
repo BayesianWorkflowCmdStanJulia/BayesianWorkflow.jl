@@ -1,0 +1,5 @@
+notebook,model,build_s
+24.03,Poisson,7.34
+24.03,Negative binomial,7.34
+24.03,Zero-inflated negative binomial,7.34
+24.03,ZINB without treatment,7.34

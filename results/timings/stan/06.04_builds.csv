@@ -1,0 +1,5 @@
+notebook,model,build_s
+06.04,regression linear/balanced,2.96
+06.04,regression linear/unbalanced,2.96
+06.04,regression nonlinear/balanced,2.96
+06.04,regression nonlinear/unbalanced,2.96

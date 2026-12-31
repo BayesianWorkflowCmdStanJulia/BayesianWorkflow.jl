@@ -1,0 +1,4 @@
+notebook,model,seed,wall_s,chains,num_samples,total_max_s,total_sum_s,warmup_max_s,sampling_max_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+26.02,shark_hmm,1,151.758,4,1000,151.22,586.392,80.456,71.74,16,7.4,7.7,sigma[1],1.53333,0,0,12876,2.19,460bec37
+26.02,shark_hmm,2,173.709,4,1000,173.616,662.398,101.742,72.524,16,6.3,6.4,mu[1],1.73736,0,0,13776,4.46,460bec37
+26.02,shark_hmm,3,161.398,4,1000,161.267,634.851,89.667,75.529,16,6.3,6.4,xangle[2],1.74157,0,0,13188,4.29,460bec37

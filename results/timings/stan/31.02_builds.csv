@@ -1,0 +1,4 @@
+notebook,model,build_s
+31.02,logistic_first,3.49
+31.02,logistic_merged_intercept,2.12
+31.02,logistic_fixed_prior,2.15

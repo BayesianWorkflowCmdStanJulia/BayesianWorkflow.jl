@@ -1,0 +1,6 @@
+notebook,model,build_s
+24.01,Poisson full model,5.6
+24.01,Poisson without senior,5.6
+24.01,Poisson without treatment,5.6
+24.01,Poisson without sqrt(roach1),5.6
+24.01,Negative binomial full model,5.6
