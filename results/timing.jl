@@ -225,6 +225,20 @@ else
     const LABEL = "dhmc"
 end
 
+# A fit of the notebook that fails, by an unlucky seed, gets four more tries
+function first_fit(run, seed)
+    for k in 0:3
+        try
+            return run(seed + k)
+        catch err
+            err isa InterruptException && rethrow()
+            println("a fit in the notebook failed with seed $(seed + k): ",
+                first(replace(sprint(showerror, err), r"\s+" => " "), 300))
+        end
+    end
+    run(seed + 4)
+end
+
 # Run a fit of the notebook, and keep what is needed to time it later. The first fit with a type
 # of model starts with `quick`, a short run that compiles the code. The seed of the fit comes
 # from the notebook's `rng`
@@ -239,7 +253,7 @@ function remember(types, rng, quick, run)
             NaN
         end
     end
-    fit = run(seed)
+    fit = first_fit(run, seed)
     copy!(Random.default_rng(), state)
     FITS[elapsed(fit)] = (; run, compile_s = COMPILED[types])
     push!(IN_ORDER, elapsed(fit))
