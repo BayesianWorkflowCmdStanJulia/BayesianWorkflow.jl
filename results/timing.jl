@@ -58,6 +58,7 @@ const SHORT_RUN = 2.0             # seconds; shorter runs are repeated more ofte
 const REPEATS = haskey(ENV, "BW_REPEATS") ?      # for a quick test: the same number for all
     (n = parse(Int, ENV["BW_REPEATS"]); (short = n, long = n)) : (short = 5, long = 3)
 
+const IN_ORDER = Float64[]                 # the elapsed times of the fits, in the order of the notebook
 const RUNS = NamedTuple[]
 const BUILDS = NamedTuple[]
 const FAILURES = NamedTuple[]
@@ -241,6 +242,7 @@ function remember(types, rng, quick, run)
     fit = run(seed)
     copy!(Random.default_rng(), state)
     FITS[elapsed(fit)] = (; run, compile_s = COMPILED[types])
+    push!(IN_ORDER, elapsed(fit))
     fit
 end
 
@@ -277,8 +279,23 @@ time_stan(name, prog, data, method; kwargs...) = begin
     (; fit, build_s, model = sm)
 end
 
+# The notebook can join four fits of one chain (13.02): time them together, as one fit
+function joined_fits(total)
+    SAMPLER == "dhmc" || return false
+    for i in 1:(length(IN_ORDER) - 3)
+        four = IN_ORDER[i:(i + 3)]
+        isapprox(sum(four), total; rtol = 1e-9) || continue
+        runs = [FITS[x].run for x in four]
+        FITS[total] = (; run = seed -> join_chains(fetch.([Threads.@spawn(run(10seed + c)) for (c, run) in enumerate(runs)])),
+            compile_s = FITS[four[1]].compile_s)
+        return true
+    end
+    false
+end
+
 function time_julia(name, data, post)
-    haskey(FITS, elapsed(post)) || error("the draws of $name are not of a fit in the notebook")
+    haskey(FITS, elapsed(post)) || joined_fits(elapsed(post)) ||
+        error("the draws of $name are not of a fit in the notebook")
     (; run, compile_s) = FITS[elapsed(post)]
     repeat_runs(run, measure, name, data; compile_s = round(compile_s; digits = 2))
 end
@@ -332,6 +349,9 @@ strip_activate(ex) = is_activate(ex) ? nothing :
 statements(ex) = ex isa Expr && ex.head === :block ? reduce(vcat, map(statements, ex.args); init = []) :
     ex isa LineNumberNode ? [] : [ex]
 is_comparison(ex) = ex isa Expr && ex.head === :if && ex.args[1] === :compare_stan && length(ex.args) == 2
+# Also `x = if compare_stan ... end`
+comparison_body(ex) = is_comparison(ex) ? ex.args[2] :
+    ex isa Expr && ex.head === :(=) && is_comparison(ex.args[2]) ? Expr(:(=), ex.args[1], ex.args[2].args[2]) : nothing
 function run_comparison(body)
     for ex in statements(body)
         try
@@ -343,8 +363,11 @@ function run_comparison(body)
         end
     end
 end
-prepare(ex) = is_comparison(ex) ? :(Timing.run_comparison($(QuoteNode(strip_activate(ex.args[2]))))) :
-    REPL.softscope(strip_activate(ex))
+function prepare(ex)
+    body = comparison_body(ex)
+    body === nothing ? REPL.softscope(strip_activate(ex)) :
+        :(Timing.run_comparison($(QuoteNode(strip_activate(body)))))
+end
 
 function save()
     mkpath(OUT)

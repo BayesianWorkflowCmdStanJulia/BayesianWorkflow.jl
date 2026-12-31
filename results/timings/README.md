@@ -2,7 +2,7 @@
 
 The tables in [docs/src/timings.md](../../docs/src/timings.md) come from these files. They are the timings of the models that the three projects share, each with CmdStan, DynamicHMC and Turing.
 
-* `<sampler>/<notebook>_runs.csv`: one line for each run. The name of the model is the one in the notebook's Stan comparison. `compile_s` is the time Julia takes to compile a DynamicHMC or Turing model at its first run, which is not part of the other times.
+* `<sampler>/<notebook>_runs.csv`: one line for each run. The name of the model is the one in the notebook's Stan comparison, with a number, as in `treat_err (2)`, if the notebook uses it more than once. `compile_s` is the time Julia takes to compile a DynamicHMC or Turing model at its first run, which is not part of the other times.
 * `<sampler>/<notebook>_failures.csv`: the runs that failed, with the seed and the error (seed 0: the model could not be run at all). It exists only if there were any.
 * `stan/<notebook>_builds.csv`: the time to build each Stan program.
 * `summary.csv`: one line for each model and sampler, with the medians over the seeds.
@@ -25,6 +25,6 @@ $ ./timings.sh turing
 $ julia --project=$HOME/.julia/dev/BayesianWorkflowDHMCPluto timing_summary.jl
 ```
 
-`./timings.sh stan 10.01 10.02` runs only those notebooks. A notebook that was completed, with `===== done` in its log, is skipped; delete the log for a fresh run. The files are written after each model, so a notebook that stops halfway keeps the models before it; it runs again from the start the next time. This needs CmdStan.jl in the default environment and a CmdStan installation, as the Stan comparison in the notebooks does. With `BW_TIMINGS` set to a folder the files go there, and `BW_REPEATS=1` runs every model once, both for a test.
+`./timings.sh stan 05.01 05.06` runs only those notebooks. A notebook that was completed, with `===== done` in its log, is skipped; delete the log for a fresh run. The files are written after each model, so a notebook that stops halfway keeps the models before it; it runs again from the start the next time. This needs CmdStan.jl in the default environment and a CmdStan installation, as the Stan comparison in the notebooks does. With `BW_TIMINGS` set to a folder the files go there, and `BW_REPEATS=1` runs every model once, both for a test.
 
-Run one sampler at a time, with nothing else running. The notebook files are only read.
+Run one sampler at a time, with nothing else running. The notebook files are only read. `BW_PROJECTS` is the folder that holds the two notebook projects, if it is not `~/.julia/dev`.

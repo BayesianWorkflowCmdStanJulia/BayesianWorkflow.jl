@@ -76,12 +76,19 @@ table(fits, ["Notebook"; "Model"; "Build (s)"; labels .* " (s)"; labels .* " min
       [number(value(s, k, :ess_per_s)) for (s, _) in SAMPLERS];
       [string(value(s, k, :divergent_max)) for (s, _) in SAMPLERS]] for k in complete])
 
-# The tables go between the comments `<!-- name -->` and `<!-- end name -->` of the page
+# Each table replaces the one under its heading of the page
+function replace_table(text, heading, table)
+    lines = split(text, '\n')
+    h = findfirst(==("## " * heading), lines)
+    h === nothing && error("no heading '$heading' in $PAGE")
+    a = findnext(startswith("|"), lines, h)
+    b = something(findnext(!startswith("|"), lines, a), length(lines) + 1) - 1
+    join([lines[1:(a - 1)]; strip(table); lines[(b + 1):end]], '\n')
+end
 if isfile(PAGE)
     text = read(PAGE, String)
-    for (name, io) in ("totals" => totals, "loads" => loads, "fits" => fits)
-        a, b = findfirst("<!-- $name -->\n", text), findfirst("<!-- end $name -->", text)
-        global text = text[1:last(a)] * "\n" * String(take!(io)) * text[first(b):end]
+    for (heading, io) in ("Totals per chapter" => totals, "Load of the machine" => loads, "Every model" => fits)
+        global text = replace_table(text, heading, String(take!(io)))
     end
     write(PAGE, text)
 else
