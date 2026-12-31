@@ -1,0 +1,6 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+30.01,planetary_motion,1,6.52,0.245,8,500,0.144,0.93,1,1523.1,1523.1,k,1.0036,0,0,10268,2.65,b50f6d43
+30.01,planetary_motion,2,6.52,0.256,8,500,0.135,1.013,1,1265.5,1265.5,k,1.00437,0,0,10484,2.65,b50f6d43
+30.01,planetary_motion,3,6.52,0.257,8,500,0.142,0.986,1,1623.4,1623.4,k,1.00477,0,0,10468,2.65,b50f6d43
+30.01,planetary_motion,4,6.52,0.256,8,500,0.137,0.908,1,1747.9,1747.9,k,1.00294,0,0,10126,2.65,b50f6d43
+30.01,planetary_motion,5,6.52,0.235,8,500,0.126,0.921,1,1373.8,1373.8,k,1.00698,0,0,10140,2.65,b50f6d43

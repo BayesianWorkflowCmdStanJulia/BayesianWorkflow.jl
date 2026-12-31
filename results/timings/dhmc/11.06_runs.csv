@@ -1,0 +1,6 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+11.06,kilpis_linear,1,7.7,0.018,4,1000,0.018,0.065,3,3407.6,3423.3,sigma,1.0013,0,0,21036,1.84,53b5e661
+11.06,kilpis_linear,2,7.7,0.018,4,1000,0.018,0.052,3,3500.1,4455.4,alpha_c,1.00262,0,0,18118,1.84,53b5e661
+11.06,kilpis_linear,3,7.7,0.016,4,1000,0.016,0.048,3,3169.8,3405.4,alpha_c,1.00284,0,0,19324,1.84,53b5e661
+11.06,kilpis_linear,4,7.7,0.017,4,1000,0.017,0.048,3,4121.9,4129.6,sigma,1.00107,0,0,16786,1.84,53b5e661
+11.06,kilpis_linear,5,7.7,0.017,4,1000,0.017,0.049,3,3456.0,3629.4,beta,1.0015,0,0,18690,1.84,53b5e661

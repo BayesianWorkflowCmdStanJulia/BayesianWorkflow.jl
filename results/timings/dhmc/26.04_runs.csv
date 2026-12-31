@@ -1,0 +1,7 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+26.04,shark_hmm_model,1,7.8,21.486,4,1000,21.486,82.71,16,14.1,14.6,mixp.2,1.52976,0,0,53124,3.83,460bec37
+26.04,shark_hmm_model,2,7.8,22.703,4,1000,22.703,83.896,16,14.2,14.5,mixp.1,1.53288,0,0,52720,4.15,460bec37
+26.04,shark_hmm_model,3,7.8,21.218,4,1000,21.217,83.149,16,14.1,14.5,xangle.1,1.53061,0,0,54164,4.47,460bec37
+26.04,shark_hmm_cre,1,4.86,193.264,4,1000,193.263,760.716,176,1057.8,7313.9,sigma_tpm.2,1.00719,0,0,123984,6.26,a740734b
+26.04,shark_hmm_cre,2,4.86,201.872,4,1000,201.871,768.218,176,1174.4,7246.5,sigma_tpm.2,1.00612,0,0,123984,4.35,a740734b
+26.04,shark_hmm_cre,3,4.86,210.705,4,1000,210.704,836.711,176,1157.1,6651.4,sigma_tpm.2,1.00887,0,0,124000,5.19,a740734b
