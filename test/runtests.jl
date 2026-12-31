@@ -1,4 +1,5 @@
 using BayesianWorkflow
+using BayesianWorkflow: StatBookSuiteTools
 using Test
 
 # Before a sampler is loaded, an error says which package to load
@@ -23,11 +24,6 @@ using Test
     @test occursin("using Turing; using MCMCChains: Chains", hint(turing_sample, nothing))
     @test occursin("using Turing; using MCMCChains: Chains", hint(turing_quap, nothing))
     @test isfile(bw_datadir("bioassay", "bioassay.csv"))
-    # The sampler of a table of draws
-    post = DataFrame(a = [1.0, 2.0])
-    @test_throws "sampler" BayesianWorkflow.draws_sampler(post)
-    metadata!(post, "turing_elapsed", 1.0; style = :note)
-    @test BayesianWorkflow.draws_sampler(post) == "turing"
 end
 
 using CmdStan
@@ -35,7 +31,19 @@ using CmdStan
 @testset "BayesianWorkflow" begin
     @test Base.get_extension(BayesianWorkflow, :CmdStanExt) !== nothing
     include(joinpath(@__DIR__, "test_general.jl"))
-    include(joinpath(@__DIR__, "test_comparison.jl"))
+
+    # What the notebooks use is exported here, and is the function of StatBookSuiteTools.jl,
+    # which has the tests of these functions
+    @testset "shared functions" begin
+        for f in (:posterior_df, :fit_summary, :distr, :model_summary, :hpdi, :link, :simulate,
+                :lppd, :psisloo, :waic, :loglik, :pointwise_loglik, :Regression, :dhmc_sample,
+                :dhmc_quap, :turing_sample, :turing_quap, :quap_summary, :compare_with_stan,
+                :trankplot, :notebook_layout)
+            @test Base.isexported(BayesianWorkflow, f)
+            @test getproperty(BayesianWorkflow, f) === getproperty(StatBookSuiteTools, f)
+        end
+    end
+
     include(joinpath(@__DIR__, "test_loo.jl"))
     include(joinpath(@__DIR__, "test_diagnostics.jl"))
     include(joinpath(@__DIR__, "test_sbc.jl"))

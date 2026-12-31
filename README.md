@@ -10,7 +10,7 @@
 
 The BayesianWorkflowCmdStanJulia organization offers three Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-BayesianWorkflow.jl is their shared base: the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled (summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration, the plots). The code for each sampler is a package extension, which loads with that sampler's package.
+BayesianWorkflow.jl is their shared base: the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled (summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration, the plots). The functions that the notebooks of other books use too come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl). The code for each sampler loads with that sampler's package.
 
 > **Note:** v0.2 takes in the code of the three support packages (`BayesianWorkflowCmdStanPlutoSupport`, `...DHMCPlutoSupport` and `...TuringPlutoSupport`), which are no longer needed; [Moving from the support packages](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/samplers/#Moving-from-the-support-packages) shows what changes.
 

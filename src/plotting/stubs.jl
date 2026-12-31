@@ -1,50 +1,5 @@
-"""
-
-Create a trankplot.
-
-$(SIGNATURES)
-
-## Positional arguments
-```julia
-* `df::DataFrame` # DataFrame holding the draws
-* `param::AbstractString` # Symbol to use
-```
-
-## Keyword arguments
-```julia
-* `bins = 40` # Number of bins
-* `n_draws = 1000` # Number of draws in df
-* `n_chains = 4` # Number of chains appended in df
-* `n_eff = 0` # Effective number of samples
-```
-
-"""
-function trankplot() end
-
-
-"""
-
-Plot the traces and densities of the chains.
-
-$(SIGNATURES)
-
-## Positional arguments
-```julia
-* `df::DataFrame` # DataFrame holding the draws
-* `pars::Vector{Symbol}` # Vector of Symbols or Strings to be included
-```
-
-## Keyword arguments
-```julia
-* `no_of_chains = 4` # Number of chains
-* 'no_of_draws = 1000' # Number of draws (after warmup) in each chain
-```
-
-KernelDensity.jl keyword arguments are passed on to `kde()`.
-
-"""
-function plot_chains() end
-
+# The plots that only this suite has; the MakieExt extension adds their methods. `trankplot`
+# and `plot_chains` are in StatBookSuiteTools.jl.
 
 """
     sbc_plot(sbc; M = 100, kind = :ecdf_diff, prob = 0.95, bins = 20, ncols = 3, size = nothing)
@@ -102,8 +57,6 @@ function powerscale_dens end
 
 
 export
-    trankplot,
-    plot_chains,
     sbc_plot,
     pit_ecdf!,
     rootogram!,

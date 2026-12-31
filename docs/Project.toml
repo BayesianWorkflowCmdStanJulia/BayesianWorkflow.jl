@@ -11,7 +11,7 @@ Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 BayesianWorkflow = {path = ".."}
 
 [compat]
-BayesianWorkflow = "0.2"
+BayesianWorkflow = "0.3"
 CairoMakie = "0.14 - 0.15"
 CmdStan = "7"
 Documenter = "1"

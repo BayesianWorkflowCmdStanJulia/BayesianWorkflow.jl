@@ -32,3 +32,12 @@ diagnostics(chn::Chains, vars) =
         divergent = divergences(chn), treedepth_hits = treedepth_hits(chn))
 
 draws_nt(chn::Chains) = draws_nt(posterior_df(chn))
+
+# The draws of one parameter element of a Turing run, iterations × chains
+# (docstring with the other methods in src/diagnostics/posterior.jl).
+function draws_matrix(chn::Chains, name)
+    i = findfirst(==(string(name)), names(posterior_df(chn)))
+    isnothing(i) && (i = findfirst(==(string(name)), string.(names(chn, :parameters))))
+    isnothing(i) && throw(ArgumentError("no parameter $(name) in the chains"))
+    draws_array(chn)[:, :, i]
+end

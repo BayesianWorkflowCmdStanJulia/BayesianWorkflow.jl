@@ -1,38 +1,5 @@
-# Log probability functions named after their Stan counterparts. They work on
-# the scale of the linear predictor, so they stay finite (and differentiable)
-# where `logistic(eta)` rounds to 0 or 1, or `exp(eta)` overflows.
-
-"""
-    binomial_logit_lpmf(k, n, eta)
-
-Stan's `binomial_logit_lpmf(k | n, eta)`: the log probability of `k`
-successes in `n` trials with success probability `logistic(eta)`.
-"""
-binomial_logit_lpmf(k::Integer, n::Integer, eta) =
-    first(logabsbinomial(n, k)) + k * eta - n * log1pexp(eta)
-
-"""
-    poisson_log_lpmf(k, eta)
-
-Stan's `poisson_log_lpmf(k | eta)`: the log probability of `k` for a Poisson
-distribution with rate `exp(eta)`.
-"""
-poisson_log_lpmf(k::Integer, eta) = k * eta - exp(eta) - loggamma(k + 1)
-
-
-"""
-    neg_binomial_2_log_lpmf(k, eta, phi)
-
-Stan's `neg_binomial_2_log_lpmf(k | eta, phi)`: the log probability of `k` for a
-negative binomial (gamma-Poisson) distribution with mean `exp(eta)` and
-precision `phi` (variance `mu + mu^2 / phi`).
-"""
-function neg_binomial_2_log_lpmf(k::Integer, eta, phi)
-    log_mu_phi = logaddexp(eta, log(phi))           # log(exp(eta) + phi)
-    loggamma(k + phi) - loggamma(k + 1) - loggamma(phi) +
-        k * (eta - log_mu_phi) + phi * (log(phi) - log_mu_phi)
-end
-
+# Stan's log densities that the notebooks use, written in Julia. `binomial_logit_lpmf`,
+# `poisson_log_lpmf` and `neg_binomial_2_log_lpmf` are in StatBookSuiteTools.jl.
 
 """
     bernoulli_logit_sum(y, eta)

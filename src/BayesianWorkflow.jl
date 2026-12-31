@@ -4,7 +4,9 @@
 The shared base of the Bayesian Workflow notebook projects
 (BayesianWorkflowCmdStanPluto, BayesianWorkflowDHMCPluto and
 BayesianWorkflowTuringPluto): the datasets of the book used by the notebooks
-(`bw_datadir`) and the functions that do not depend on the sampler.
+(`bw_datadir`) and their functions. The functions that the notebooks of other books use too
+(`posterior_df`, `model_summary`, `psisloo`, `dhmc_sample`, `turing_sample`, …) come from
+StatBookSuiteTools.jl and are exported here.
 
 * Posterior summaries and intervals: `hpdi`, `link`, `simulate`,
   `model_summary`, `post_summary`, `spin`, `add_affine!`.
@@ -38,17 +40,10 @@ using Reexport
 @reexport using StatsBase, Statistics, Random, LinearAlgebra
 @reexport using NamedArrays, KernelDensity, LaTeXStrings
 
+# The functions that the notebooks of several book suites share
+using StatBookSuiteTools
+using StatBookSuiteTools: quap_summary
 using PSIS: PSIS
-using MCMCDiagnosticTools: ess_rhat
-using StatsFuns: logistic, logsumexp, log1pexp, logaddexp, log1mexp
-using SpecialFunctions: loggamma, logabsbinomial
-using CategoricalArrays: CategoricalArrays
-using DocStringExtensions: SIGNATURES
-
-"""
-Default figure size used by the plotting functions and the notebooks.
-"""
-default_figure_resolution = (1100, 600)
 
 """
     bw_datadir(parts...)
@@ -65,19 +60,10 @@ bw_datadir(parts...) = normpath(joinpath(@__DIR__, "..", "data", parts...))
 # Generic functions the sampler extensions add methods to
 include("interface.jl")
 
-# General helpers
-include("general/hpdi.jl")
-include("general/link.jl")
-include("general/simulate.jl")
-include("general/model_summary.jl")
-
-# Model checking and comparison: lppd, PSIS-LOO, LOO-PIT, WAIC, loo_compare and stacking
-include("loo/lppd.jl")
-include("loo/psis.jl")
+# Model checking and comparison: PSIS weights, LOO-PIT, loo_compare and stacking
+include("loo/weights.jl")
 include("loo/pit.jl")
 include("loo/loo_compare.jl")
-include("loo/sample_dataframe.jl")
-include("loo/loglik.jl")
 
 # Convergence diagnostics, ESS and MCSE (posterior package), SBC, summaries of draws
 include("diagnostics/posterior.jl")
@@ -89,7 +75,7 @@ include("checks/checks.jl")
 include("checks/compare.jl")
 
 # Stan's log densities in Julia, transforms and quadrature, the HSGP basis
-include("lpdf/lpmf.jl")
+include("lpdf/lpdf.jl")
 include("transforms/transforms.jl")
 include("transforms/hsgp.jl")
 
@@ -99,16 +85,7 @@ include("samplers/dhmc.jl")
 include("samplers/approximations.jl")
 include("samplers/turing.jl")
 include("samplers/quap.jl")
-include("samplers/regression.jl")
-include("samplers/stan.jl")
 include("samplers/sbc.jl")
-
-# Shared notebook code
-include("notebook/layout.jl")
-
-# Internal utilities for the plotting extensions
-include("utilities/bin_vector.jl")
-include("utilities/rank_vector.jl")
 
 # Function stubs filled in by the Makie extension
 include("plotting/stubs.jl")
@@ -117,28 +94,68 @@ function __init__()
     Base.Experimental.register_error_hint(extension_error_hint, MethodError)
 end
 
+# The functions of StatBookSuiteTools.jl that the notebooks use
 export
-    default_figure_resolution,
-    bw_datadir,
+    # draws and summaries
+    posterior_df,
+    fit_summary,
+    distr,
+    model_summary,
+    compare_posteriors,
+    hpdi,
+    link,
+    simulate,
+    # samplers
+    compare_with_stan,
+    cmdstan_info,
+    DHMCResult,
+    dhmc_sample,
+    draws_array,
+    dhmc_summary,
+    tree_summary,
+    dhmc_elapsed,
+    OrderedVector,
+    DHMCQuap,
+    dhmc_quap,
+    turing_sample,
+    turing_summary,
+    sampler_summary,
+    turing_elapsed,
+    TuringQuap,
+    turing_quap,
+    quap_summary,
+    Regression,
+    transformation,
+    turing_model,
+    # log probabilities and model comparison
     logistic,
     logsumexp,
     log1pexp,
     logaddexp,
     log1mexp,
-    posterior_df,
-    fit_summary,
-    stanc_warnings,
-    distr,
-    pointwise_loglik,
-    divergences,
-    divergent_draws,
-    diagnostics,
-    notebook_layout,
-    compare_posteriors,
-    compare_transformed,
     binomial_logit_lpmf,
     poisson_log_lpmf,
     neg_binomial_2_log_lpmf,
+    loglik,
+    pointwise_loglik,
+    lppd,
+    psisloo,
+    pk_qualify,
+    waic,
+    var2,
+    # plots and notebooks
+    trankplot,
+    plot_chains,
+    notebook_layout,
+    default_figure_resolution
+
+export
+    bw_datadir,
+    stanc_warnings,
+    divergences,
+    divergent_draws,
+    diagnostics,
+    compare_transformed,
     bernoulli_logit_sum,
     bernoulli_log_sum,
     guessing_lpmf,

@@ -2,7 +2,7 @@
 
 *Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow). The [BayesianWorkflowCmdStanJulia](https://github.com/BayesianWorkflowCmdStanJulia) organization offers Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-BayesianWorkflow.jl is the shared base of these projects. It holds the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled: summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration and the plots. The code for each sampler is a package extension, which loads with that sampler's package (see [Using a sampler](@ref)). It plays the same role as [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6.
+BayesianWorkflow.jl is the shared base of these projects. It holds the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled: summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration and the plots. The functions that the notebooks of other books use too come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl). The code for each sampler loads with that sampler's package (see [Using a sampler](@ref)). It plays the same role as [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6.
 
 !!! note
     v0.2 takes in the code of the three support packages (`BayesianWorkflowCmdStanPlutoSupport`, `...DHMCPlutoSupport` and `...TuringPlutoSupport`), which are no longer needed (see [Moving from the support packages](@ref)).
@@ -46,12 +46,12 @@ BayesianWorkflow.jl re-exports CSV.jl, DataFrames.jl, Distributions.jl, StatsBas
 * **Stan-style log densities** for models written in Julia: `binomial_logit_lpmf`, `poisson_log_lpmf`, `neg_binomial_2_log_lpmf`, `bernoulli_logit_sum`, `bernoulli_log_sum`, `guessing_lpmf`, `normal_lpdf_sum`, `student_t_lpdf`, `normal_interval_lpdf`, and `logistic`, `logsumexp`, `log1pexp`, `logaddexp`, `log1mexp`.
 * **Transforms and quadrature**: `sum_to_zero`, `sum_to_zero_adjoint`, `gauss_hermite`, `gauss_legendre`, and the Hilbert-space GP basis `PHI`, `PHI_periodic`, `diagSPD_EQ`.
 
-Code that needs a heavy package is a package extension, which loads with that package:
+Code that needs a heavy package is a package extension, here or in StatBookSuiteTools.jl, which loads with that package:
 
 * **The samplers**: CmdStan.jl, DynamicHMC.jl and Turing.jl; see [Using a sampler](@ref). `posterior_df`, `distr`, `draws_matrix`, `pointwise_loglik` and `diagnostics` have methods for the results of more than one sampler.
 * **Makie.jl** (`using CairoMakie`, or another Makie backend): `trankplot`, `plot_chains`, `sbc_plot`, `pit_ecdf!`, `rootogram!`, `reliability_diagram!`, `powerscale_dens`.
 
-So the organization has two layers: BayesianWorkflow.jl and the notebook projects. Until v0.1 there was a layer in between, with a support package for each sampler; see [Moving from the support packages](@ref). [docs/package_plan.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/docs/package_plan.md) describes that earlier design.
+So the organization has two layers: BayesianWorkflow.jl and the notebook projects. Below them is StatBookSuiteTools.jl, with the code that several book suites share. Until v0.1 there was a layer in between, with a support package for each sampler; see [Moving from the support packages](@ref). [docs/package_plan.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/docs/package_plan.md) describes that earlier design.
 
 ## Running the notebooks
 

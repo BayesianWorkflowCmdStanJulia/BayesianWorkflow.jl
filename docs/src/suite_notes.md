@@ -25,7 +25,6 @@ The organization's name ends in `CmdStanJulia`, where SR and ROS end in `Julia`.
 * **Downgrade workflow.** BayesianWorkflow.jl also has `Downgrade.yml`, which tests it with the lowest versions its compat entries allow.
 
 * **`rhat` and `rstar`.** BayesianWorkflow.jl has its own versions of these, as in the posterior R package. MCMCChains.jl exports the same two names, so the Turing notebooks load only `Chains` from it (`using MCMCChains: Chains`), where SR and ROS have `using ..., Turing, MCMCChains`.
-* **The first draw of a Turing chain.** `turing_sample` leaves out the last warmup transition, which Turing itself keeps as the first draw. The versions of SR and ROS keep it.
 
 ## Changing this page
 

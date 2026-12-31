@@ -4,6 +4,8 @@ CurrentModule = BayesianWorkflow
 
 # Functions
 
+The functions that the notebooks of other books use too come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl) and are exported here.
+
 ```@docs
 BayesianWorkflow
 ```
@@ -18,7 +20,7 @@ notebook_layout
 
 ## Generic functions
 
-The extension of each sampler adds methods to these; see [Using a sampler](@ref).
+These functions get their methods when the package of the sampler is loaded; see [Using a sampler](@ref).
 
 ```@docs
 posterior_df
@@ -131,7 +133,7 @@ diagSPD_EQ
 
 ## Plots
 
-These need Makie.jl, e.g. `using CairoMakie`, which loads the Makie extension.
+These need Makie.jl, e.g. `using CairoMakie`.
 
 ```@docs
 trankplot
@@ -145,7 +147,7 @@ powerscale_dens
 
 ## CmdStan.jl
 
-Implemented in the CmdStan extension (`using CmdStan`).
+These need `using CmdStan`.
 
 ```@docs
 compare_with_stan
@@ -159,7 +161,7 @@ distr(::Main.CmdStan.QuapResult)
 
 ## DynamicHMC.jl
 
-Implemented in the DynamicHMC extension (`using DynamicHMC`).
+These need `using DynamicHMC`.
 
 ```@docs
 dhmc_sample
@@ -204,7 +206,7 @@ pathfinder
 
 ## Turing.jl
 
-Implemented in the Turing extension (`using Turing; using MCMCChains: Chains`). [`draws_array`](@ref), [`draws_nt`](@ref) and [`quap_summary`](@ref) also work on Turing results.
+These need `using Turing; using MCMCChains: Chains`. [`draws_array`](@ref), [`draws_nt`](@ref) and [`quap_summary`](@ref) also work on Turing results.
 
 ```@docs
 turing_sample

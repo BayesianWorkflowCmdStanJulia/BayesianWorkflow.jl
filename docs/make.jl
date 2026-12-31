@@ -1,6 +1,7 @@
 using BayesianWorkflow, Documenter
+using BayesianWorkflow: StatBookSuiteTools
 
-# Load the packages that activate BayesianWorkflow.jl's extensions, so the
+# Load the packages that activate the extensions, so the
 # docstrings of the extension methods are included as well.
 using CmdStan, DynamicHMC, Turing, CairoMakie
 using MCMCChains: Chains
@@ -8,7 +9,12 @@ using MCMCChains: Chains
 makedocs(
     sitename = "BayesianWorkflow.jl",
     authors = "Rob Goedman and contributors.",
-    modules = [BayesianWorkflow; [Base.get_extension(BayesianWorkflow, e) for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
+    modules = [BayesianWorkflow; StatBookSuiteTools; [Base.get_extension(m, e)
+        for m in (BayesianWorkflow, StatBookSuiteTools)
+        for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
+    # The functions of StatBookSuiteTools.jl that the notebooks don't use are not listed
+    checkdocs_ignored_modules = [StatBookSuiteTools],
+    doctest = false,   # StatBookSuiteTools.jl runs the doctests of its functions
     checkdocs = :exports,
     repo = Remotes.GitHub("BayesianWorkflowCmdStanJulia", "BayesianWorkflow.jl"),
     format = Documenter.HTML(prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),

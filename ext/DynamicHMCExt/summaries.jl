@@ -56,3 +56,10 @@ end
 
 draws_nt(r::DHMCResult) = [TransformVariables.transform(r.transformation, ch.posterior_matrix[:, s])
     for ch in r.chains for s in axes(ch.posterior_matrix, 2)]
+
+# The draws of one parameter element of a DynamicHMC result, iterations × chains
+function draws_matrix(r::DHMCResult, name)
+    j = findfirst(==(string(name)), r.names)
+    isnothing(j) && throw(ArgumentError("no parameter element $(name); the names are $(r.names)"))
+    draws_array(r)[:, :, j]
+end
