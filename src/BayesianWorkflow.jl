@@ -43,6 +43,8 @@ using Reexport
 # The functions that the notebooks of several book suites share
 using StatBookSuiteTools
 using StatBookSuiteTools: quap_summary
+# Not exported: some notebooks call them as BayesianWorkflow.flat_names and flat_values
+using StatBookSuiteTools: flat_names, flat_values
 using PSIS: PSIS
 
 """

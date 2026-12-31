@@ -42,6 +42,10 @@ using CmdStan
             @test Base.isexported(BayesianWorkflow, f)
             @test getproperty(BayesianWorkflow, f) === getproperty(StatBookSuiteTools, f)
         end
+        # Notebooks of chapters 26, 27 and 29 call these two as BayesianWorkflow.flat_names etc.
+        θ = (a = 1.0, b = [2.0, 3.0])
+        @test BayesianWorkflow.flat_names(θ) == ["a", "b.1", "b.2"]
+        @test BayesianWorkflow.flat_values(θ) == [1.0, 2.0, 3.0]
     end
 
     include(joinpath(@__DIR__, "test_loo.jl"))
