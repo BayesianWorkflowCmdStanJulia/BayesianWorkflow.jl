@@ -13,8 +13,8 @@ The draws of variable element `name` (e.g. `"beta"` or `"theta.1"`, as in
 `posterior_df`) as an iterations × chains matrix, for the diagnostics below
 (`rhat`, `ess_bulk`, …): of a CmdStan.jl result (needs `using CmdStan`), or of a
 table of draws with `nchains` chains stacked (as `posterior_df` returns it). A
-matrix is taken as iterations × chains, a vector as one chain. The support
-packages add methods for their samplers' results.
+matrix is taken as iterations × chains, a vector as one chain. The DynamicHMC and
+Turing extensions add methods for a `DHMCResult` and for `Chains`.
 """
 function draws_matrix end
 

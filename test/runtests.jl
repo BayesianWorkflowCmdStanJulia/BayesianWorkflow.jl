@@ -1,19 +1,33 @@
 using BayesianWorkflow
 using Test
 
-# Before CmdStan.jl is loaded: the package works without it
-@testset "Without CmdStan.jl" begin
-    @test Base.get_extension(BayesianWorkflow, :CmdStanExt) === nothing
-    @test !isdefined(@__MODULE__, :StanModel)
-    err = try
-        fit_summary(nothing)
+# Before a sampler is loaded, an error says which package to load
+@testset "Without the samplers" begin
+    hint(f, args...) = try
+        f(args...)
     catch e
-        e
+        sprint(showerror, e)
     end
-    @test err isa MethodError
-    @test occursin("using CmdStan", sprint(showerror, err))
-    @test_throws MethodError stanc_warnings("parameters { real mu; } model { }")
+    @test Base.get_extension(BayesianWorkflow, :CmdStanExt) === nothing
+    @test Base.get_extension(BayesianWorkflow, :DynamicHMCExt) === nothing
+    @test Base.get_extension(BayesianWorkflow, :TuringExt) === nothing
+    @test occursin("using CmdStan", hint(compare_with_stan, "m", "", nothing, DataFrame()))
+    @test occursin("using CmdStan", hint(cmdstan_info))
+    @test occursin("using CmdStan", hint(fit_summary, nothing))
+    @test occursin("using CmdStan", hint(stanc_warnings, "parameters { real mu; } model { }"))
+    @test occursin("using CmdStan", hint(sbc_run, nothing, identity, 1))
+    @test occursin("using DynamicHMC", hint(dhmc_sample, identity, nothing))
+    @test occursin("using DynamicHMC", hint(OrderedVector, 2))
+    @test occursin("using DynamicHMC", hint(dhmc_quap, identity, nothing))
+    @test occursin("using DynamicHMC", hint(pathfinder, identity, nothing))
+    @test occursin("using Turing; using MCMCChains: Chains", hint(turing_sample, nothing))
+    @test occursin("using Turing; using MCMCChains: Chains", hint(turing_quap, nothing))
     @test isfile(bw_datadir("bioassay", "bioassay.csv"))
+    # The sampler of a table of draws
+    post = DataFrame(a = [1.0, 2.0])
+    @test_throws "sampler" BayesianWorkflow.draws_sampler(post)
+    metadata!(post, "turing_elapsed", 1.0; style = :note)
+    @test BayesianWorkflow.draws_sampler(post) == "turing"
 end
 
 using CmdStan
@@ -28,4 +42,6 @@ using CmdStan
     include(joinpath(@__DIR__, "test_helpers.jl"))
     include(joinpath(@__DIR__, "test_makie.jl"))
     include(joinpath(@__DIR__, "test_cmdstan.jl"))
+    include(joinpath(@__DIR__, "test_dhmc.jl"))
+    include(joinpath(@__DIR__, "test_turing.jl"))
 end

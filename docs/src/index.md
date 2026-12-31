@@ -2,15 +2,18 @@
 
 *Bayesian Workflow* by Andrew Gelman, Aki Vehtari, Richard McElreath and others (CRC Press, 2026) describes the whole process of applied Bayesian statistics: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models. Its R and Stan code and data are in the book's [GitHub repository](https://github.com/avehtari/Bayesian-Workflow). The [BayesianWorkflowCmdStanJulia](https://github.com/BayesianWorkflowCmdStanJulia) organization offers Julia projects that work through the book, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-BayesianWorkflow.jl is the shared base of these projects. It holds the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled: summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration and the plots. Each project has a support package that re-exports BayesianWorkflow.jl and adds its sampler. It plays the same role as [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6.
+BayesianWorkflow.jl is the shared base of these projects. It holds the book's datasets (`bw_datadir`) and the functions that do not depend on how a model is sampled: summaries, PSIS-LOO, convergence diagnostics, simulation-based calibration and the plots. The code for each sampler is a package extension, which loads with that sampler's package (see [Using a sampler](@ref)). It plays the same role as [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6.
+
+!!! note
+    v0.2 takes in the code of the three support packages (`BayesianWorkflowCmdStanPlutoSupport`, `...DHMCPlutoSupport` and `...TuringPlutoSupport`), which are no longer needed (see [Moving from the support packages](@ref)).
 
 ## The projects
 
-| Project | Sampler | Support package |
-|:--|:--|:--|
-| [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl) |
-| [BayesianWorkflowDHMCPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [BayesianWorkflowDHMCPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPlutoSupport.jl) |
-| [BayesianWorkflowTuringPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | [BayesianWorkflowTuringPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPlutoSupport.jl) |
+| Project | Sampler |
+|:--|:--|
+| [BayesianWorkflowCmdStanPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) |
+| [BayesianWorkflowDHMCPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) |
+| [BayesianWorkflowTuringPluto.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) |
 
 **BayesianWorkflowCmdStanPluto** is the reference project. Its models are the book's Stan programs, and Stan versions of the book's `brms` and `rstanarm` models with their default priors. Its 110 notebooks cover all 31 chapters: one notebook per chapter for Part 1, one per section with code for Parts 2 and 3, and one per main part of each case study in Part 4, plus a first pass through the workflow and a selection of exercises. They were checked against the book's numbers and figures; the project's [docs/Todo.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/blob/main/docs/Todo.md) lists, per chapter, what is not covered and what differs.
 
@@ -42,28 +45,19 @@ BayesianWorkflow.jl re-exports CSV.jl, DataFrames.jl, Distributions.jl, StatsBas
 * **Comparing two posteriors**: `compare_posteriors`, `compare_transformed`.
 * **Stan-style log densities** for models written in Julia: `binomial_logit_lpmf`, `poisson_log_lpmf`, `neg_binomial_2_log_lpmf`, `bernoulli_logit_sum`, `bernoulli_log_sum`, `guessing_lpmf`, `normal_lpdf_sum`, `student_t_lpdf`, `normal_interval_lpdf`, and `logistic`, `logsumexp`, `log1pexp`, `logaddexp`, `log1mexp`.
 * **Transforms and quadrature**: `sum_to_zero`, `sum_to_zero_adjoint`, `gauss_hermite`, `gauss_legendre`, and the Hilbert-space GP basis `PHI`, `PHI_periodic`, `diagSPD_EQ`.
-* **Generic functions** that the support packages add methods to: `posterior_df`, `distr`, `pointwise_loglik`, `divergences`, `divergent_draws`, `diagnostics`, `compare_with_stan`.
 
-Two package extensions load with the package they need:
+Code that needs a heavy package is a package extension, which loads with that package:
 
-* **CmdStan.jl** (`using CmdStan`): `posterior_df`, `fit_summary`, `distr`, `draws_matrix`, `loglik` and `stanc_warnings` for CmdStan.jl results. Stan chains that stopped early are left out, with a warning.
+* **The samplers**: CmdStan.jl, DynamicHMC.jl and Turing.jl; see [Using a sampler](@ref). `posterior_df`, `distr`, `draws_matrix`, `pointwise_loglik` and `diagnostics` have methods for the results of more than one sampler.
 * **Makie.jl** (`using CairoMakie`, or another Makie backend): `trankplot`, `plot_chains`, `sbc_plot`, `pit_ecdf!`, `rootogram!`, `reliability_diagram!`, `powerscale_dens`.
 
-## The support packages
-
-Each project's notebooks load one support package, which re-exports BayesianWorkflow.jl, so a notebook needs one `using` line, and adds what depends on the sampler:
-
-* **BayesianWorkflowCmdStanPlutoSupport** ([documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowCmdStanPlutoSupport.jl/dev/)) re-exports CmdStan.jl as well, so the Stan methods above are always there, and adds `sbc_run` (simulation-based calibration of a `StanModel`).
-* **BayesianWorkflowDHMCPlutoSupport** ([documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowDHMCPlutoSupport.jl/dev/)): `dhmc_sample`, `dhmc_summary`, `tree_summary`, `dhmc_quap`, `dhmc_laplace`, `advi`, `pathfinder`, `dhmc_sbc_run`, `Regression`, `OrderedVector`, and the DynamicHMC methods of `posterior_df`, `pointwise_loglik`, `draws_matrix` and `diagnostics`. With `using CmdStan` it adds `compare_with_stan`.
-* **BayesianWorkflowTuringPlutoSupport** ([documentation](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflowTuringPlutoSupport.jl/dev/)): `turing_sample`, `turing_quap`, and the Turing methods of `posterior_df`, `pointwise_loglik` and `draws_matrix`. With `using CmdStan` it adds `compare_with_stan`.
-
-So the organization has three layers: BayesianWorkflow.jl (datasets, shared functions, extensions), the three support packages (one per sampler), and the notebook projects. The design is described in [docs/package_plan.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/docs/package_plan.md).
+So the organization has two layers: BayesianWorkflow.jl and the notebook projects. Until v0.1 there was a layer in between, with a support package for each sampler; see [Moving from the support packages](@ref). [docs/package_plan.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl/blob/main/docs/package_plan.md) describes that earlier design.
 
 ## Running the notebooks
 
 Each project is a Julia environment with chapter-by-chapter Pluto notebooks. The projects run on Julia 1.11 or later. The example uses the CmdStan project; for the others, replace `CmdStan` by `DHMC` or `Turing`.
 
-1. Clone the project into `~/.julia/dev` (the notebooks activate the environment at that path) and install its dependencies, which include BayesianWorkflow.jl and the support package, from the registry; you do not add them yourself.
+1. Clone the project into `~/.julia/dev` (the notebooks activate the environment at that path) and install its dependencies, which include BayesianWorkflow.jl and the packages of the sampler, from the registry; you do not add them yourself.
 
    ```
    $ cd ~/.julia/dev
@@ -91,7 +85,7 @@ The datasets and shared functions can be used without the notebooks, e.g. for up
 ] add BayesianWorkflow
 ```
 
-or, to change the package itself, `] dev BayesianWorkflow`. To use it with a sampler, add that sampler's support package instead; it re-exports BayesianWorkflow.jl.
+or, to change the package itself, `] dev BayesianWorkflow`. To use them with a sampler, also add and load the packages of that sampler: CmdStan.jl; DynamicHMC.jl and TransformVariables.jl; or Turing.jl and MCMCChains.jl. See [Using a sampler](@ref).
 
 The functions work on draws from any source. This example needs no sampler: it draws from the exact posterior of a linear regression, summarizes it, and compares two models with PSIS-LOO.
 

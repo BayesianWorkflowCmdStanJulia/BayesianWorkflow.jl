@@ -18,7 +18,7 @@ notebook_layout
 
 ## Generic functions
 
-The support packages and the CmdStan extension add methods to these.
+The extension of each sampler adds methods to these; see [Using a sampler](@ref).
 
 ```@docs
 posterior_df
@@ -28,8 +28,6 @@ pointwise_loglik
 divergences
 divergent_draws
 diagnostics
-compare_with_stan
-stanc_warnings
 ```
 
 ## Summaries and intervals
@@ -145,12 +143,86 @@ reliability_diagram!
 powerscale_dens
 ```
 
-## CmdStan.jl results
+## CmdStan.jl
 
-With `using CmdStan`, the CmdStan extension adds methods for CmdStan.jl's
-`StanResult` and `QuapResult`.
+Implemented in the CmdStan extension (`using CmdStan`).
 
 ```@docs
+compare_with_stan
+cmdstan_info
+stanc_warnings
+incomplete_chains
+sbc_run
 posterior_df(::Main.CmdStan.StanResult)
 distr(::Main.CmdStan.QuapResult)
+```
+
+## DynamicHMC.jl
+
+Implemented in the DynamicHMC extension (`using DynamicHMC`).
+
+```@docs
+dhmc_sample
+DHMCResult
+dhmc_summary
+draws_array
+draws_nt
+tree_summary
+dhmc_elapsed
+post_means
+lp_draws
+dhmc_quap
+DHMCQuap
+quap_summary
+OrderedVector
+dhmc_sbc_run
+```
+
+Starting values and hand-written gradients:
+
+```@docs
+stan_init
+dhmc_sample_inits
+dhmc_sample_stan_inits
+dhmc_sample_gradient
+ManualGradient
+manual_logdensity_and_gradient
+```
+
+Optimization and approximate inference:
+
+```@docs
+unconstrained_logdensity
+draws_df
+optim_runs
+optim_init
+dhmc_laplace
+laplace_pareto_k
+advi
+pathfinder
+```
+
+## Turing.jl
+
+Implemented in the Turing extension (`using Turing; using MCMCChains: Chains`). [`draws_array`](@ref), [`draws_nt`](@ref) and [`quap_summary`](@ref) also work on Turing results.
+
+```@docs
+turing_sample
+turing_summary
+sampler_summary
+turing_elapsed
+treedepth_hits
+turing_quap
+TuringQuap
+turing_sbc_run
+```
+
+## Regression models
+
+A Gaussian linear regression that both DynamicHMC.jl and Turing.jl can fit.
+
+```@docs
+Regression
+transformation
+turing_model
 ```
