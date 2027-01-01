@@ -7,7 +7,7 @@ How long CmdStan, DynamicHMC.jl and Turing.jl take for the models that the three
 The 415 models take 7700 s with CmdStan, 2807 s with DynamicHMC and 7083 s with Turing (the slowest chain of each model, added up). A few models decide these totals:
 
 * Chapters 26 and 27 take 4076 s of the time with CmdStan, 1023 s with DHMC and 2987 s with Turing. Without them the totals are 3624 s for CmdStan, 1784 s for DHMC and 4096 s for Turing.
-* Some models never converge (see the remarks). The 351 models with an R_hat of at most 1.05 in every run take 4203 s with CmdStan, 1596 s with DHMC and 3913 s with Turing.
+* Some models never converge (see the remarks). The 351 models with an R-hat of at most 1.05 in every run take 4203 s with CmdStan, 1596 s with DHMC and 3913 s with Turing.
 
 256 of the 415 models take less than a second with at least one of the samplers, and for those the choice of sampler hardly matters. Of the 159 models that take a second or more with every sampler, CmdStan is the fastest for 38, DHMC for 110 and Turing for 11.
 
@@ -32,7 +32,7 @@ CmdStan also needs about 3.4 s to build a program, and at most 9.5 s. The compil
 
 * **Where the notebooks do different work.** In the pharmacokinetic models of 09.08 Stan solves the differential equations numerically, and the Julia notebooks use the exact solution. In the marginal measurement-error models of 12.06 the Stan program calls `multi_normal` once for each of the 1000 observations. The reasons for the other large differences were not looked into.
 * **Chapter 30.** The chapter's CmdStan time is almost all `planetary_motion_star`. CmdStan and Turing need about 554000 and 380000 steps for it, and DHMC about 92000.
-* **Runs that did not converge.** 64 models have an R_hat above 1.05 in at least one run, 42 of them with all three samplers, so their times and ESS say little. Many are examples that the book uses to show sampling going wrong (chapter 12), or short runs of demanding models (chapters 26, 27 and 29). `gpbf8tnu` in 27.04, one of the slowest models, has an R_hat between 1.7 and 2.1 with every sampler, and the hidden Markov model of chapter 26 without covariates above 1.5.
+* **Runs that did not converge.** 64 models have an R-hat above 1.05 in at least one run, 42 of them with all three samplers, so their times and ESS say little. Many are examples that the book uses to show sampling going wrong (chapter 12), or short runs of demanding models (chapters 26, 27 and 29). `gpbf8tnu` in 27.04, one of the slowest models, has an R-hat between 1.7 and 2.1 with every sampler, and the hidden Markov model of chapter 26 without covariates above 1.5.
 * **Failed runs.** Two CmdStan runs failed, both with seed 3: `logit_noprior` in 12.03, which has an improper posterior, and `worldcup_poisson_difference` in 23.03, where a Bessel function of Stan's math library did not converge. The tables have the medians of the other runs.
 * **Other data.** Three models were given other data with Turing than with CmdStan and DHMC, because the notebook makes or chooses the data from an earlier fit: `mrp_fixed_sigma` in 13.09, `dogs_m4 sim0h` in 21.03 and `mixture_fixed_log_mix` in 31.01.
 * **More chains than cores.** `shark_hmm_ordered` and `shark_hmm_nonexch` in 26.01 have 10 chains, and the models of chapter 30 have 8. CmdStan ran those all at the same time on 6 cores, and the Julia samplers 4 at a time, so CmdStan's times for these models are on the high side.
