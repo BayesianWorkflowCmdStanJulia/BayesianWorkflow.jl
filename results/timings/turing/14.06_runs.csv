@@ -1,0 +1,6 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+14.06,bioassay,1,2.09,0.051,4,1000,0.036,0.108,2,719.2,738.3,b,1.00309,0,0,35242,1.66,93848fd9
+14.06,bioassay,2,2.09,0.102,4,1000,0.03,0.108,2,641.5,653.2,b,1.00436,1,0,30884,1.66,93848fd9
+14.06,bioassay,3,2.09,0.044,4,1000,0.027,0.102,2,745.4,917.4,b,1.00693,0,0,34072,1.66,93848fd9
+14.06,bioassay,4,2.09,0.051,4,1000,0.036,0.106,2,811.0,843.1,b,1.0065,0,0,37194,1.66,93848fd9
+14.06,bioassay,5,2.09,0.047,4,1000,0.033,0.098,2,641.8,702.3,b,1.00633,0,0,31234,1.66,93848fd9

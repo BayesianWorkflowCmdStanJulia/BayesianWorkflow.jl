@@ -1,0 +1,9 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+24.02,Poisson varying intercepts,1,27.56,34.593,4,1000,34.275,117.651,267,473.8,2512.9,z_id.1,1.01206,0,0,315360,3.51,7a9a1226
+24.02,Poisson varying intercepts,2,27.56,34.423,4,1000,34.259,117.293,267,514.6,2758.9,z_id.14,1.01039,0,0,304928,3.55,7a9a1226
+24.02,Poisson varying intercepts,3,27.56,36.198,4,1000,36.042,122.103,267,422.0,2621.1,z_id.77,1.00973,0,0,328224,3.62,7a9a1226
+24.02,Negative binomial,1,6.78,1.412,4,1000,1.394,5.489,5,4108.0,4533.3,Intercept,1.00058,0,0,25082,3.68,47b3f5f
+24.02,Negative binomial,2,6.78,1.151,4,1000,1.135,4.331,5,3834.7,4439.7,b.1,1.00165,0,0,24670,3.68,47b3f5f
+24.02,Negative binomial,3,6.78,1.255,4,1000,1.235,4.816,5,4334.6,4512.8,Intercept,1.00195,0,0,25830,3.46,47b3f5f
+24.02,Negative binomial,4,6.78,1.287,4,1000,1.27,4.937,5,3721.9,4324.5,b.2,1.00212,0,0,25114,3.46,47b3f5f
+24.02,Negative binomial,5,6.78,1.354,4,1000,1.335,5.267,5,4084.3,4369.9,b.3,1.00318,0,0,24582,3.46,47b3f5f

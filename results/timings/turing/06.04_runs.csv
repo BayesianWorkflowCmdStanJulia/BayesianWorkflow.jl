@@ -1,0 +1,21 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+06.04,regression linear/balanced,1,18.36,0.653,4,1000,0.637,2.369,4,1952.9,2427.1,a,1.00162,0,0,54144,1.93,cc5415f2
+06.04,regression linear/balanced,2,18.36,0.628,4,1000,0.611,2.346,4,2325.3,2768.8,a,1.00232,0,0,53918,1.93,cc5415f2
+06.04,regression linear/balanced,3,18.36,0.65,4,1000,0.634,2.383,4,2287.9,2599.8,a,1.00254,0,0,55190,1.93,cc5415f2
+06.04,regression linear/balanced,4,18.36,0.706,4,1000,0.692,2.557,4,2253.9,2761.2,a,1.00223,0,0,56238,1.93,cc5415f2
+06.04,regression linear/balanced,5,18.36,0.625,4,1000,0.607,2.372,4,2091.7,2523.9,a,1.00167,0,0,53990,1.93,cc5415f2
+06.04,regression linear/unbalanced,1,18.36,0.756,4,1000,0.741,2.806,4,1238.0,1397.3,a,1.00127,0,0,68036,2.09,9d20b926
+06.04,regression linear/unbalanced,2,18.36,0.749,4,1000,0.732,2.696,4,1079.0,1352.7,a,1.00349,0,0,71546,2.09,9d20b926
+06.04,regression linear/unbalanced,3,18.36,0.783,4,1000,0.769,2.933,4,1233.2,1421.0,a,1.00267,0,0,73264,2.09,9d20b926
+06.04,regression linear/unbalanced,4,18.36,0.736,4,1000,0.72,2.714,4,1116.8,1261.0,a,1.00368,0,0,68998,2.09,9d20b926
+06.04,regression linear/unbalanced,5,18.36,0.756,4,1000,0.74,2.788,4,1358.8,1530.7,a,1.00299,0,0,66798,2.09,9d20b926
+06.04,regression nonlinear/balanced,1,18.36,0.676,4,1000,0.66,2.475,4,1954.4,2509.3,a,1.00173,0,0,54656,2.25,27dfd0a6
+06.04,regression nonlinear/balanced,2,18.36,0.664,4,1000,0.65,2.464,4,2231.5,2747.4,a,1.006,0,0,56196,2.25,27dfd0a6
+06.04,regression nonlinear/balanced,3,18.36,0.709,4,1000,0.693,2.554,4,1910.8,2603.6,a,1.00355,0,0,58118,2.25,27dfd0a6
+06.04,regression nonlinear/balanced,4,18.36,0.658,4,1000,0.644,2.362,4,2412.7,2812.5,a,1.00093,0,0,54456,2.25,27dfd0a6
+06.04,regression nonlinear/balanced,5,18.36,0.656,4,1000,0.64,2.426,4,1896.1,2469.5,a,1.00194,0,0,54148,2.25,27dfd0a6
+06.04,regression nonlinear/unbalanced,1,18.36,0.831,4,1000,0.815,3.082,4,1065.9,1189.7,a,1.00371,0,0,68080,2.25,26d20ae4
+06.04,regression nonlinear/unbalanced,2,18.36,0.788,4,1000,0.772,2.919,4,943.9,1092.5,a,1.00518,0,0,68672,2.39,26d20ae4
+06.04,regression nonlinear/unbalanced,3,18.36,0.8,4,1000,0.784,3.005,4,1191.1,1364.3,a,1.00181,0,0,66574,2.39,26d20ae4
+06.04,regression nonlinear/unbalanced,4,18.36,0.817,4,1000,0.802,3.073,4,1127.8,1298.8,a,1.00445,0,0,71750,2.39,26d20ae4
+06.04,regression nonlinear/unbalanced,5,18.36,0.805,4,1000,0.788,3.005,4,1234.0,1382.2,a,1.00427,0,0,66676,2.39,26d20ae4
