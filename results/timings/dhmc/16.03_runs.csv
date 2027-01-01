@@ -1,0 +1,7 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+16.03,ratings_3,1,10.5,3.675,4,1000,3.675,14.24,144,769.8,5941.8,mu,1.00511,0,0,60000,2.48,75b9debb
+16.03,ratings_3,2,10.5,3.832,4,1000,3.832,14.667,144,918.2,6963.8,sigma_a,1.00532,0,0,60000,2.68,75b9debb
+16.03,ratings_3,3,10.5,3.84,4,1000,3.84,14.626,144,886.7,6857.3,mu,1.00621,0,0,60000,2.86,75b9debb
+16.03,ratings_3a,1,10.5,2.092,4,1000,2.091,7.843,144,1228.3,7730.0,sigma_b,1.00775,0,0,60000,2.96,91afa20e
+16.03,ratings_3a,2,10.5,2.043,4,1000,2.043,7.841,144,992.5,7758.7,sigma_b,1.00543,0,0,60000,2.96,91afa20e
+16.03,ratings_3a,3,10.5,2.637,4,1000,2.636,8.545,144,1284.8,7993.0,sigma_a,1.00665,0,0,76000,3.04,91afa20e

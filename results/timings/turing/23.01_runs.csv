@@ -1,0 +1,13 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+23.01,worldcup_first_try,1,20.94,2.482,4,1000,2.313,8.872,35,898.1,5206.0,sigma_a,1.00504,0,0,60904,2.7,cdac8bcd
+23.01,worldcup_first_try,2,20.94,2.445,4,1000,2.412,8.799,35,1033.8,5781.3,sigma_a,1.00456,0,0,70520,2.64,cdac8bcd
+23.01,worldcup_first_try,3,20.94,2.478,4,1000,2.445,8.597,35,852.3,4575.1,sigma_a,1.00451,0,0,67776,2.64,cdac8bcd
+23.01,worldcup_with_replication,1,20.94,2.347,4,1000,2.307,8.929,35,898.1,5206.0,sigma_a,1.00504,0,0,60904,2.91,cdac8bcd
+23.01,worldcup_with_replication,2,20.94,2.492,4,1000,2.46,8.837,35,1033.8,5781.3,sigma_a,1.00456,0,0,70520,2.91,cdac8bcd
+23.01,worldcup_with_replication,3,20.94,2.469,4,1000,2.435,8.604,35,852.3,4575.1,sigma_a,1.00451,0,0,67776,3.08,cdac8bcd
+23.01,worldcup_no_sqrt,1,20.94,2.132,4,1000,2.09,8.192,35,951.2,4414.9,sigma_a,1.00665,0,0,61734,3.08,cdac8bcd
+23.01,worldcup_no_sqrt,2,20.94,2.16,4,1000,2.121,8.237,35,890.5,5478.9,sigma_a,1.00353,0,0,60256,3.23,cdac8bcd
+23.01,worldcup_no_sqrt,3,20.94,2.559,4,1000,2.524,8.847,35,867.9,4610.0,sigma_a,1.00301,0,0,72744,3.23,cdac8bcd
+23.01,worldcup_fixed,1,20.94,2.607,4,1000,2.574,8.921,35,755.7,4656.9,sigma_a,1.00371,0,0,80504,3.29,cdac8bcd
+23.01,worldcup_fixed,2,20.94,2.17,4,1000,2.135,8.205,35,1018.8,5018.3,sigma_a,1.00542,0,0,62944,3.29,cdac8bcd
+23.01,worldcup_fixed,3,20.94,2.662,4,1000,2.629,8.827,35,999.0,5054.3,sigma_a,1.00344,0,0,78504,3.35,cdac8bcd

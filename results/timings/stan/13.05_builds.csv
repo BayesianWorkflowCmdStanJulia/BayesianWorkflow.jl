@@ -1,0 +1,5 @@
+notebook,model,build_s
+13.05,hier: full model,3.94
+13.05,hier: sigma0 fixed at 0.25,3.94
+13.05,"hier: sigma0 ~ normal(0.25, 0.05)",3.94
+13.05,"hier: full model, every 3rd year",3.94

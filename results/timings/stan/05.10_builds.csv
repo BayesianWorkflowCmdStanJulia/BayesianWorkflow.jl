@@ -1,0 +1,7 @@
+notebook,model,build_s
+05.10,normal_prior_ybar2,2.56
+05.10,normal_prior_ybar10,2.56
+05.10,cauchy_prior_ybar2,1.28
+05.10,cauchy_prior_ybar10,1.28
+05.10,bias_ybar2,1.33
+05.10,bias_ybar10,1.33

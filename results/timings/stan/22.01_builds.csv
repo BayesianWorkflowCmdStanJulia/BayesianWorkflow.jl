@@ -1,0 +1,6 @@
+notebook,model,build_s
+22.01,observed_sim1,2.65
+22.01,observed_real,2.65
+22.01,observed_sim2,2.65
+22.01,censored_sim2,2.4
+22.01,censored_real,2.4

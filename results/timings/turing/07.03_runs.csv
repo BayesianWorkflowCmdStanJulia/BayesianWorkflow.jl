@@ -1,0 +1,6 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+07.03,orbita,1,15.26,0.218,4,10000,0.093,0.288,1,14061.3,14061.3,snr,1.00029,0,0,93242,2.39,23fb18c6
+07.03,orbita,2,15.26,0.222,4,10000,0.078,0.291,1,15923.6,15923.6,snr,1.00018,0,0,98188,2.39,23fb18c6
+07.03,orbita,3,15.26,0.231,4,10000,0.085,0.301,1,15620.9,15620.9,snr,1.00015,0,0,94790,2.39,23fb18c6
+07.03,orbita,4,15.26,0.213,4,10000,0.09,0.288,1,14981.1,14981.1,snr,1.00069,0,0,102696,2.39,23fb18c6
+07.03,orbita,5,15.26,0.221,4,10000,0.079,0.282,1,14505.8,14505.8,snr,1.00037,0,0,104288,2.39,23fb18c6

@@ -1,0 +1,7 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+28.03,R2D2 math,1,13.23,4.405,4,1000,4.404,17.006,55,1836.2,3124.5,phi.13,1.00272,0,0,109664,3.26,2b12c1c5
+28.03,R2D2 math,2,13.23,4.536,4,1000,4.535,17.257,55,2213.2,2988.9,phi.5,1.00414,0,0,109632,3.32,2b12c1c5
+28.03,R2D2 math,3,13.23,4.609,4,1000,4.608,17.935,55,1695.6,3103.5,phi.10,1.00359,0,0,109584,3.38,2b12c1c5
+28.03,R2D2 Portuguese,1,13.23,6.218,4,1000,6.217,24.197,55,1655.2,2952.8,phi.2,1.00295,0,0,128000,3.42,d6113c7d
+28.03,R2D2 Portuguese,2,13.23,6.081,4,1000,6.08,23.702,55,1713.0,3099.1,phi.14,1.00365,0,0,126400,3.47,d6113c7d
+28.03,R2D2 Portuguese,3,13.23,6.151,4,1000,6.15,24.127,55,1984.8,3238.1,phi.19,1.00477,0,0,126240,3.51,d6113c7d

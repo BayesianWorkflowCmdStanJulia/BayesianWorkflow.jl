@@ -1,0 +1,2 @@
+notebook,model,seed,error
+12.03,logit_noprior,3,"KeyError: key ""Warm-up"" not found"

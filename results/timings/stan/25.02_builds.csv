@@ -1,0 +1,10 @@
+notebook,model,build_s
+25.02,golf_angle_distance_binomial,4.21
+25.02,golf_angle_distance_normal_with_resids,3.59
+25.02,golf_angle_distance_binomial_with_logit_errors,3.35
+25.02,golf_prop_1,4.33
+25.02,golf_prop_2,4.44
+25.02,golf_prop_3,4.43
+25.02,golf_const_1,3.15
+25.02,golf_const_2,3.24
+25.02,golf_const_3,3.22

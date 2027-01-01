@@ -1,0 +1,4 @@
+notebook,model,build_s
+08.04,logistic_arsenic,3.33
+08.04,logistic_log10_arsenic,3.33
+08.04,linreg_flat,1.7

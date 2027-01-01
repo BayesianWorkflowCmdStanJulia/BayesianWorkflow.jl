@@ -1,0 +1,4 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+14.07,irt_discrimination,1,2.42,8.105,4,4000,7.633,25.784,84,3650.1,13101.5,sigma_beta,1.00267,19,0,381129,2.21,fcc0da0d
+14.07,irt_discrimination,2,2.42,7.902,4,4000,7.584,25.306,84,3683.9,14777.5,sigma_gamma,1.00164,15,0,372505,2.24,fcc0da0d
+14.07,irt_discrimination,3,2.42,7.827,4,4000,7.52,25.171,84,2624.6,12031.9,sigma_gamma,1.00276,26,0,356335,2.46,fcc0da0d

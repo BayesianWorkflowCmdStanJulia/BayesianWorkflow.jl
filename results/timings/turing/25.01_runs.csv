@@ -1,0 +1,11 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+25.01,golf_logistic,1,16.92,0.234,4,1000,0.049,0.17,2,1307.6,1326.7,a,1.00297,0,0,27560,2.24,3ce0bd
+25.01,golf_logistic,2,16.92,0.067,4,1000,0.053,0.179,2,1298.3,1314.8,a,1.00287,0,0,26384,2.24,3ce0bd
+25.01,golf_logistic,3,16.92,0.067,4,1000,0.053,0.171,2,1132.7,1164.0,a,1.00331,0,0,27290,2.24,3ce0bd
+25.01,golf_logistic,4,16.92,0.065,4,1000,0.051,0.169,2,980.9,984.6,a,1.00482,0,0,25998,2.24,3ce0bd
+25.01,golf_logistic,5,16.92,0.064,4,1000,0.048,0.161,2,1184.8,1250.7,a,1.00273,0,0,27288,2.24,3ce0bd
+25.01,golf_angle_binomial,1,5.63,0.058,4,1000,0.049,0.158,1,1538.7,1538.7,sigma,1.00057,0,0,9730,2.24,3ce0bd
+25.01,golf_angle_binomial,2,5.63,0.057,4,1000,0.048,0.151,1,1383.1,1383.1,sigma,1.00274,0,0,9544,2.24,3ce0bd
+25.01,golf_angle_binomial,3,5.63,0.059,4,1000,0.049,0.163,1,1560.2,1560.2,sigma,1.00108,0,0,10106,2.24,3ce0bd
+25.01,golf_angle_binomial,4,5.63,0.058,4,1000,0.048,0.155,1,1318.7,1318.7,sigma,1.00615,0,0,9298,2.24,3ce0bd
+25.01,golf_angle_binomial,5,5.63,0.058,4,1000,0.049,0.154,1,1747.9,1747.9,sigma,1.00438,0,0,10172,2.24,3ce0bd

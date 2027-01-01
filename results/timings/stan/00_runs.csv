@@ -1,0 +1,6 @@
+notebook,model,seed,wall_s,chains,num_samples,total_max_s,total_sum_s,warmup_max_s,sampling_max_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+00,linreg,1,0.388,4,1000,0.175,0.656,0.019,0.156,3,3556.6,3563.5,sigma,1.00292,0,0,20338,1.81,448d8487
+00,linreg,2,0.187,4,1000,0.178,0.675,0.018,0.161,3,3225.5,3659.3,sigma,1.00211,0,0,18536,1.74,448d8487
+00,linreg,3,0.185,4,1000,0.177,0.689,0.021,0.159,3,4118.5,4185.4,b,1.00181,0,0,17748,1.74,448d8487
+00,linreg,4,0.191,4,1000,0.183,0.707,0.024,0.159,3,3601.9,4141.1,b,1.00135,0,0,18018,1.74,448d8487
+00,linreg,5,0.185,4,1000,0.177,0.689,0.021,0.159,3,3624.9,3731.6,sigma,1.00199,0,0,19486,1.74,448d8487

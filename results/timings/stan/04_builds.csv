@@ -1,0 +1,15 @@
+notebook,model,build_s
+04,logit_0 item A,3.13
+04,logit_0 item B,3.13
+04,logit_prior item A,1.92
+04,logit_prior item 1 (fixed key),1.92
+04,logit_guessing item 1,1.9
+04,multilevel,3.06
+04,bivariate,5.78
+04,irt,2.84
+04,irt_discrimination,3.1
+04,irt_discrimination sim32,3.1
+04,irt_discrimination sim seed 11,3.1
+04,irt_discrimination sim100,3.1
+04,irt_discrimination sigma_gamma 1,3.1
+04,logit_guessing_uncentered,2.72

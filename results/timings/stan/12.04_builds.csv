@@ -1,0 +1,7 @@
+notebook,model,build_s
+12.04,sum_exp_far,3.91
+12.04,sum_exp_near_flat,3.91
+12.04,sum_exp_near_prior,3.91
+12.04,lotka_volterra_5,3.85
+12.04,lotka_volterra_8,3.85
+12.04,lotka_volterra_20,3.85

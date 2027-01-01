@@ -1,0 +1,9 @@
+notebook,model,build_s
+07.02,mrp_demo,3.31
+07.02,mrp_demo_quadratic,2.41
+07.02,mrp_demo_logit,2.16
+07.02,logistic_glm,2.36
+07.02,logistic_glm (2),2.36
+07.02,logistic_glm (3),2.36
+07.02,logistic_glm (4),2.36
+07.02,mediation,2.44

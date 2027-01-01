@@ -1,0 +1,12 @@
+notebook,model,build_s
+23.03,worldcup_discrete,3.9
+23.03,worldcup_continuous_midpoint_ll,3.32
+23.03,worldcup_continuous,2.63
+23.03,worldcup_sqrt_continuous_nojacobian,2.69
+23.03,worldcup_sqrt_continuous,3.21
+23.03,worldcup_sqrt_discrete,4.01
+23.03,worldcup_discrete_pooled,2.5
+23.03,worldcup_discrete_nopower,2.23
+23.03,worldcup_discrete_poweronly,2.0
+23.03,worldcup_bivariate_poisson,3.34
+23.03,worldcup_poisson_difference,3.59

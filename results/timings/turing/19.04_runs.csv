@@ -1,0 +1,4 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+19.04,santa_clara_mrp,1,46.82,42.08,4,1000,42.007,157.134,94,1818.8,5402.7,sigma_logit_sens,1.00355,0,0,138144,3.91,e16a33c9
+19.04,santa_clara_mrp,2,46.82,42.267,4,1000,42.191,165.879,94,1625.4,6387.7,b.1,1.00705,0,0,124000,4.1,e16a33c9
+19.04,santa_clara_mrp,3,46.82,41.283,4,1000,41.21,159.148,94,1572.4,6089.9,sigma_eth,1.00403,0,0,124000,5.51,e16a33c9

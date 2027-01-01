@@ -1,0 +1,6 @@
+notebook,model,build_s
+23.02,worldcup_fixed,4.24
+23.02,worldcup_no_prior,2.61
+23.02,worldcup_discrete_z,3.48
+23.02,worldcup_discrete,2.38
+23.02,worldcup_continuous,2.6

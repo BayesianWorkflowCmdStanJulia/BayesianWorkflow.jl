@@ -1,0 +1,11 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+01,sexratio_linear_0,1,14.87,0.048,4,1000,0.022,0.07,3,536.5,1564.2,sigma,1.0018,0,0,30456,1.63,60243ec6
+01,sexratio_linear_0,2,14.87,0.04,4,1000,0.025,0.072,3,579.4,1796.7,sigma,1.00729,0,0,25630,1.58,60243ec6
+01,sexratio_linear_0,3,14.87,0.04,4,1000,0.025,0.072,3,619.7,1429.9,sigma,1.01121,0,0,30106,1.58,60243ec6
+01,sexratio_linear_0,4,14.87,0.04,4,1000,0.022,0.075,3,690.6,1773.2,sigma,1.00441,0,0,31848,1.58,60243ec6
+01,sexratio_linear_0,5,14.87,0.039,4,1000,0.025,0.069,3,661.8,2079.6,sigma,1.00498,0,0,27920,1.58,60243ec6
+01,sexratio_linear_prior,1,3.62,0.036,4,1000,0.02,0.06,3,3034.1,3394.1,sigma,1.00307,0,0,22760,1.58,e3196cb6
+01,sexratio_linear_prior,2,3.62,0.035,4,1000,0.019,0.063,3,3095.6,3519.2,sigma,1.00168,0,0,24622,1.58,e3196cb6
+01,sexratio_linear_prior,3,3.62,0.035,4,1000,0.019,0.06,3,3332.9,3726.5,sigma,1.00073,0,0,22788,1.58,e3196cb6
+01,sexratio_linear_prior,4,3.62,0.037,4,1000,0.022,0.064,3,2639.7,3185.2,b,1.00201,0,0,23320,1.58,e3196cb6
+01,sexratio_linear_prior,5,3.62,0.035,4,1000,0.02,0.062,3,3055.1,3193.8,b,1.00151,0,0,23268,1.58,e3196cb6

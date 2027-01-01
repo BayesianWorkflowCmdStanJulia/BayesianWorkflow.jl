@@ -4,7 +4,7 @@ How the three projects compare, chapter by chapter:
 
 * **Book vs CmdStan**: the main differences that remain after checking the CmdStan notebooks against the book's numbers and figures. "–" means that the notebooks reproduce the book's results, apart from simulated data. Every item, with the book's values, is in the project's [docs/Todo.md](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/blob/main/docs/Todo.md); a summary is in [Open items per chapter](@ref).
 * **DHMC vs Stan** and **Turing vs Stan**: the number of models compared and the largest |z| over all their parameters, where z = (mean − mean_Stan) / sd_Stan. A translation counts as done when |z| stays below about 0.1.
-* **Time**: elapsed seconds of the DynamicHMC and Turing runs (4 chains one after another, including Julia's compilation of each model's first run) and Stan's own time for its 4 chains, summed over the chapter's models.
+* **Time**: elapsed seconds of the DynamicHMC and Turing runs (4 chains one after another, including Julia's compilation of each model's first run) and Stan's own time for its 4 chains, summed over the chapter's models. For times of the three samplers under the same conditions, see [Timings of the samplers](@ref).
 
 | Chapter | Book vs CmdStan: main differences | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan chains (s) |
 |:--|:--|:-:|:-:|--:|--:|--:|

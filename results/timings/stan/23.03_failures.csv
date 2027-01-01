@@ -1,0 +1,2 @@
+notebook,model,seed,error
+23.03,worldcup_poisson_difference,3,"StanRunError: method=sample on model `worldcup_poisson_differences` (run 3) failed. CmdStan returned 1. Last lines of /var/folders/7_/lnlqsnm51cz67hdnl719ftpr0000gn/T/jl_ESFyHa/worldcup_poisson_differences_sample_run3.log: Chain [4] Iteration: 1600 / 2000 [ 80%] (Sampling) Chain [2] Iteration: 1700 "

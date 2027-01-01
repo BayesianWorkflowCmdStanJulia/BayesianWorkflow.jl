@@ -1,0 +1,4 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+28.02,R2D2 math,1,13.51,4.49,4,1000,4.49,17.215,55,1836.2,3124.5,phi.13,1.00272,0,0,109664,2.15,2b12c1c5
+28.02,R2D2 math,2,13.51,4.634,4,1000,4.633,17.895,55,2213.2,2988.9,phi.5,1.00414,0,0,109632,2.38,2b12c1c5
+28.02,R2D2 math,3,13.51,4.588,4,1000,4.588,18.022,55,1695.6,3103.5,phi.10,1.00359,0,0,109584,2.75,2b12c1c5

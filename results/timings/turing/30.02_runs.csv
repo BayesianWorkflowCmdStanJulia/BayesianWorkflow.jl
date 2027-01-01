@@ -1,0 +1,4 @@
+notebook,model,seed,compile_s,wall_s,chains,num_samples,total_max_s,total_sum_s,n_parameters,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before,data_crc
+30.02,planetary_motion_star,1,16.16,12.566,8,500,6.435,48.617,7,1576.6,1864.4,p0.1,1.00376,0,0,385960,2.25,538fcd6f
+30.02,planetary_motion_star,2,16.16,12.298,8,500,6.346,48.575,7,1882.5,2010.4,star.1,1.00595,0,0,379728,2.27,538fcd6f
+30.02,planetary_motion_star,3,16.16,12.247,8,500,6.297,48.585,7,1729.0,1893.6,p0.1,1.00561,0,0,363178,2.69,538fcd6f
